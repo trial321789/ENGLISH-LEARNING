@@ -1,0 +1,61 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_colors.dart';
+import '../../../../data/models/reel.dart';
+import '../../../../shared/widgets/swipe_hint.dart';
+
+class ExampleReel extends StatelessWidget {
+  const ExampleReel({
+    super.key,
+    required this.reel,
+    required this.tamilHints,
+  });
+
+  final Reel reel;
+  final bool tamilHints;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 12),
+        Text('EXAMPLES', style: theme.textTheme.labelLarge),
+        const SizedBox(height: 10),
+        Text(reel.title ?? 'Examples', style: theme.textTheme.headlineMedium),
+        const SizedBox(height: 18),
+        Expanded(
+          child: ListView.separated(
+            padding: EdgeInsets.zero,
+            itemCount: reel.examples.length,
+            separatorBuilder: (context, index) => const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              final example = reel.examples[index];
+              return Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(example.en, style: theme.textTheme.bodyLarge),
+                    if (tamilHints && example.ta.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(example.ta, style: theme.textTheme.bodyMedium),
+                    ],
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 12),
+        const SwipeHint(),
+      ],
+    );
+  }
+}

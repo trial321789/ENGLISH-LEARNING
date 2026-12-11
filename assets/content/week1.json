@@ -1,0 +1,264 @@
+{
+  "week": 1,
+  "title": "Week 1 · Foundations",
+  "days": [
+    {
+      "day": 1,
+      "title": "HAVE TO & CAN",
+      "subtitle": "Obligation and ability",
+      "reels": [
+        {
+          "id": "w1d1-r01",
+          "type": "hook",
+          "title": "DAY 1\nHAVE TO & CAN",
+          "body": "Two power verbs: what you must do, and what you can do. Swipe through - answer as you go."
+        },
+        {
+          "id": "w1d1-r02",
+          "type": "concept",
+          "title": "HAVE TO",
+          "formula": "I / WE / YOU / THEY + HAVE TO\nHE / SHE / IT + HAS TO",
+          "body": "HAVE TO shows that something is necessary.\nI have to go home. She has to go home.",
+          "tamilHint": "கட்டாயம் செய்ய வேண்டியதை சொல்ல HAVE TO பயன்படுத்துவோம். He, She, It வுடன் HAS TO வரும்."
+        },
+        {
+          "id": "w1d1-r03",
+          "type": "example",
+          "title": "HAVE TO in action",
+          "examples": [
+            { "en": "I have to go home.", "ta": "நான் வீட்டுக்கு போக வேண்டும்." },
+            { "en": "We have to attend the meeting.", "ta": "நாங்கள் கூட்டத்திற்கு செல்ல வேண்டும்." },
+            { "en": "He has to wake up early.", "ta": "அவன் சீக்கிரம் எழுந்திருக்க வேண்டும்." },
+            { "en": "They have to study for the exam.", "ta": "அவர்கள் தேர்வுக்கு படிக்க வேண்டும்." }
+          ]
+        },
+        {
+          "id": "w1d1-r04",
+          "type": "mcq",
+          "xp": 10,
+          "question": {
+            "prompt": "I ___ finish my homework today.",
+            "options": ["have to", "has to", "can to", "having to"],
+            "correctIndex": 0,
+            "answer": "have to",
+            "hintEn": "I / We / You / They take HAVE TO.",
+            "hintTa": "I, We, You, They வுடன் HAVE TO வரும்.",
+            "explanation": "I have to finish my homework today."
+          }
+        },
+        {
+          "id": "w1d1-r05",
+          "type": "mcq",
+          "xp": 10,
+          "question": {
+            "prompt": "She ___ wake up early.",
+            "options": ["have to", "has to", "can to", "have"],
+            "correctIndex": 1,
+            "answer": "has to",
+            "hintEn": "He / She / It take HAS TO.",
+            "hintTa": "He, She, It வுடன் HAS TO வரும்.",
+            "explanation": "She has to wake up early."
+          }
+        },
+        {
+          "id": "w1d1-r06",
+          "type": "fillBlank",
+          "xp": 10,
+          "question": {
+            "prompt": "He ___ to go to the hospital.",
+            "answer": "has",
+            "hintEn": "He / She / It + HAS TO.",
+            "hintTa": "He, She, It வுடன் HAS TO.",
+            "explanation": "He has to go to the hospital."
+          }
+        },
+        {
+          "id": "w1d1-r07",
+          "type": "concept",
+          "title": "CAN",
+          "formula": "S + CAN + V1\nQUESTION: CAN + S + V1?",
+          "body": "CAN shows ability or possibility.\nI can swim. She can speak English.\nCan you swim?",
+          "tamilHint": "ஒன்றை செய்ய முடியும் என்று சொல்ல CAN பயன்படுத்துவோம். எல்லா subjects-க்கும் CAN மட்டும் மாறாமல் இருக்கும்."
+        },
+        {
+          "id": "w1d1-r08",
+          "type": "example",
+          "title": "CAN in action",
+          "examples": [
+            { "en": "I can swim fast.", "ta": "என்னால் வேகமாக நீந்த முடியும்." },
+            { "en": "She can speak English.", "ta": "அவளால் ஆங்கிலம் பேச முடியும்." },
+            { "en": "We can win this match.", "ta": "நாங்கள் இந்த ஆட்டத்தில் வெல்ல முடியும்." },
+            { "en": "He can drive a car.", "ta": "அவனால் கார் ஓட்ட முடியும்." }
+          ]
+        },
+        {
+          "id": "w1d1-r09",
+          "type": "mcq",
+          "xp": 10,
+          "question": {
+            "prompt": "___ you swim?",
+            "options": ["Can", "Do", "Are", "Have"],
+            "correctIndex": 0,
+            "answer": "Can",
+            "hintEn": "A question about ability starts with CAN.",
+            "hintTa": "திறனைப் பற்றிய கேள்வி CAN-ல் தொடங்கும்.",
+            "explanation": "Can you swim?"
+          }
+        },
+        {
+          "id": "w1d1-r10",
+          "type": "fillBlank",
+          "xp": 10,
+          "question": {
+            "prompt": "I ___ speak English.",
+            "answer": "can",
+            "hintEn": "CAN never changes with the subject.",
+            "hintTa": "Subject எதுவாக இருந்தாலும் CAN மாறாது.",
+            "explanation": "I can speak English."
+          }
+        },
+        {
+          "id": "w1d1-r11",
+          "type": "write",
+          "xp": 10,
+          "question": {
+            "prompt": "Write in English: நான் வீட்டுக்கு போக வேண்டும்.",
+            "answer": "I have to go home.",
+            "hintEn": "Use HAVE TO for necessity.",
+            "hintTa": "கட்டாயத்திற்கு HAVE TO பயன்படுத்துங்கள்.",
+            "explanation": "I have to go home."
+          }
+        },
+        {
+          "id": "w1d1-r12",
+          "type": "concept",
+          "title": "HAVE TO vs CAN",
+          "formula": "HAVE TO = necessary\nCAN = able to",
+          "body": "HAVE TO is about duty or need.\nCAN is about ability.\nI have to study. (it is necessary)\nI can study. (I am able to)",
+          "tamilHint": "HAVE TO = செய்ய வேண்டியது. CAN = செய்ய முடியும்."
+        },
+        {
+          "id": "w1d1-r13",
+          "type": "mcq",
+          "xp": 10,
+          "question": {
+            "prompt": "We ___ attend the meeting. It is necessary.",
+            "options": ["can", "have to", "has to", "are"],
+            "correctIndex": 1,
+            "answer": "have to",
+            "hintEn": "Necessary means HAVE TO.",
+            "hintTa": "கட்டாயம் என்றால் HAVE TO.",
+            "explanation": "We have to attend the meeting."
+          }
+        },
+        {
+          "id": "w1d1-r14",
+          "type": "write",
+          "xp": 10,
+          "question": {
+            "prompt": "Write in English: என்னால் ஆங்கிலம் பேச முடியும்.",
+            "answer": "I can speak English.",
+            "hintEn": "Use CAN for ability.",
+            "hintTa": "முடியும் என்பதற்கு CAN.",
+            "explanation": "I can speak English."
+          }
+        },
+        {
+          "id": "w1d1-result",
+          "type": "result"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "CAN'T · COULD · SHOULD",
+      "subtitle": "Impossible, past ability and advice",
+      "reels": [
+        {
+          "id": "w1d2-r01",
+          "type": "hook",
+          "title": "DAY 2\nCAN'T · COULD · SHOULD",
+          "body": "Say what is not possible, what was possible in the past, and what is a good idea."
+        },
+        {
+          "id": "w1d2-r02",
+          "type": "concept",
+          "title": "CAN'T",
+          "formula": "S + CAN'T + V1",
+          "body": "CAN'T = cannot. It is not possible.\nI can't swim. He can't come today.",
+          "tamilHint": "முடியாது என்பதற்கு CAN'T பயன்படுத்துவோம்."
+        },
+        {
+          "id": "w1d2-r03",
+          "type": "example",
+          "title": "CAN'T in action",
+          "examples": [
+            { "en": "I can't swim.", "ta": "என்னால் நீந்த முடியாது." },
+            { "en": "He can't come today.", "ta": "அவன் இன்று வர முடியாது." },
+            { "en": "We can't go there.", "ta": "நாங்கள் அங்கே போக முடியாது." }
+          ]
+        },
+        {
+          "id": "w1d2-r04",
+          "type": "mcq",
+          "xp": 10,
+          "question": {
+            "prompt": "He ___ come today. He is busy.",
+            "options": ["can", "can't", "could", "should"],
+            "correctIndex": 1,
+            "answer": "can't",
+            "hintEn": "Not possible = CAN'T.",
+            "hintTa": "முடியாது = CAN'T.",
+            "explanation": "He can't come today."
+          }
+        },
+        {
+          "id": "w1d2-r05",
+          "type": "concept",
+          "title": "COULD",
+          "formula": "S + COULD + V1",
+          "body": "COULD is the past of CAN: it was possible.\nI could catch the bus yesterday.\nPolite request: Could you help me?",
+          "tamilHint": "கடந்த காலத்தில் முடிந்தது = COULD. கேட்கவும் COULD பயன்படும்."
+        },
+        {
+          "id": "w1d2-r06",
+          "type": "mcq",
+          "xp": 10,
+          "question": {
+            "prompt": "I ___ catch the bus yesterday.",
+            "options": ["can", "could", "should", "have to"],
+            "correctIndex": 1,
+            "answer": "could",
+            "hintEn": "Yesterday means past - use COULD.",
+            "hintTa": "நேற்று = கடந்த காலம், COULD.",
+            "explanation": "I could catch the bus yesterday."
+          }
+        },
+        {
+          "id": "w1d2-r07",
+          "type": "concept",
+          "title": "SHOULD",
+          "formula": "S + SHOULD + V1",
+          "body": "SHOULD gives advice. It is a good idea.\nYou should practice every day.",
+          "tamilHint": "ஆலோசனை சொல்ல SHOULD பயன்படுத்துவோம்."
+        },
+        {
+          "id": "w1d2-r08",
+          "type": "fillBlank",
+          "xp": 10,
+          "question": {
+            "prompt": "You ___ practice English every day.",
+            "answer": "should",
+            "hintEn": "Advice = SHOULD.",
+            "hintTa": "ஆலோசனை = SHOULD.",
+            "explanation": "You should practice English every day."
+          }
+        },
+        {
+          "id": "w1d2-result",
+          "type": "result"
+        }
+      ]
+    }
+  ]
+}
