@@ -80,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             title: const Text('Tamil hints'),
             subtitle: const Text('Show Tamil explanations under examples'),
             value: _tamilHints,
-            activeColor: AppColors.accent,
+            activeThumbColor: AppColors.accent,
             onChanged: (value) => setState(() => _tamilHints = value),
           ),
           SwitchListTile(
@@ -88,7 +88,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             title: const Text('Daily reminders'),
             subtitle: const Text('A gentle nudge to keep your streak'),
             value: _reminders,
-            activeColor: AppColors.accent,
+            activeThumbColor: AppColors.accent,
             onChanged: (value) => setState(() => _reminders = value),
           ),
           const SizedBox(height: 16),

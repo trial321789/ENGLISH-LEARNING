@@ -38,10 +38,10 @@ class ReelPage extends StatelessWidget {
             right: -60,
             child: _Glow(color: _accentFor(reel.type), size: 260),
           ),
-          Positioned(
+          const Positioned(
             bottom: 120,
             left: -100,
-            child: const _Glow(color: AppColors.violet, size: 220),
+            child: _Glow(color: AppColors.violet, size: 220),
           ),
           SafeArea(
             child: Padding(
