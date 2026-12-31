@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
 class SwipeHint extends StatelessWidget {
-  const SwipeHint({super.key, this.label = 'Swipe up to continue'});
+  const SwipeHint({super.key, this.label = 'Scroll down to continue ↓'});
 
   final String label;
 

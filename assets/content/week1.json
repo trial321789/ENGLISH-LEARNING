@@ -4,164 +4,820 @@
   "days": [
     {
       "day": 1,
-      "title": "HAVE TO & CAN",
-      "subtitle": "Obligation and ability",
+      "title": "HAVE TO & HAS TO",
+      "subtitle": "Kattayam / வேண்டும் — I·We·You·They vs He·She·It",
       "reels": [
         {
           "id": "w1d1-r01",
           "type": "hook",
-          "title": "DAY 1\nHAVE TO & CAN",
-          "body": "Two power verbs: what you must do, and what you can do. Swipe through - answer as you go."
+          "title": "DAY 1\nHAVE TO & HAS TO",
+          "body": "Doom scroll-ah vittudu, inga learn pannuvom 😎\n'Veṇum / Kattayam' solla HAVE TO — adhaane innaiki topic."
         },
         {
           "id": "w1d1-r02",
           "type": "concept",
-          "title": "HAVE TO",
-          "formula": "I / WE / YOU / THEY + HAVE TO\nHE / SHE / IT + HAS TO",
-          "body": "HAVE TO shows that something is necessary.\nI have to go home. She has to go home.",
-          "tamilHint": "கட்டாயம் செய்ய வேண்டியதை சொல்ல HAVE TO பயன்படுத்துவோம். He, She, It வுடன் HAS TO வரும்."
+          "title": "I · WE · YOU · THEY",
+          "formula": "I / WE / YOU / THEY + HAVE TO + V1",
+          "body": "I have to go.\nWe have to study.\nYou have to practice.\nThey have to wait.",
+          "tamilHint": "Paaru da, simple rule: I, We, You, They — idhellaam 'palaar / naan' side. Ivangala kooda eppovum HAVE TO dhaan varum. 'நான் போகணும், நாங்க படிக்கணும்' — andha 'ணும்' dhaan HAVE TO. Confuse aagatha, idhu dhaan first half."
         },
         {
           "id": "w1d1-r03",
-          "type": "example",
-          "title": "HAVE TO in action",
-          "examples": [
-            { "en": "I have to go home.", "ta": "நான் வீட்டுக்கு போக வேண்டும்." },
-            { "en": "We have to attend the meeting.", "ta": "நாங்கள் கூட்டத்திற்கு செல்ல வேண்டும்." },
-            { "en": "He has to wake up early.", "ta": "அவன் சீக்கிரம் எழுந்திருக்க வேண்டும்." },
-            { "en": "They have to study for the exam.", "ta": "அவர்கள் தேர்வுக்கு படிக்க வேண்டும்." }
-          ]
+          "type": "concept",
+          "title": "HE · SHE · IT",
+          "formula": "HE / SHE / IT + HAS TO + V1",
+          "body": "He has to work.\nShe has to wake up early.\nIt has to stop here.",
+          "tamilHint": "Ippo second half: He (avan), She (aval), It (idhu/adhu). Oru aalu / oru vishayam na HAVE TO illa, HAS TO! 'S' letter-ku oru extra 's' — avlodhaan secret. He HAS, She HAS, It HAS. Ivlo dhaan difference, bayapadadha."
         },
         {
           "id": "w1d1-r04",
-          "type": "mcq",
-          "xp": 10,
-          "question": {
-            "prompt": "I ___ finish my homework today.",
-            "options": ["have to", "has to", "can to", "having to"],
-            "correctIndex": 0,
-            "answer": "have to",
-            "hintEn": "I / We / You / They take HAVE TO.",
-            "hintTa": "I, We, You, They வுடன் HAVE TO வரும்.",
-            "explanation": "I have to finish my homework today."
-          }
+          "type": "example",
+          "title": "Examples — I / WE / YOU / THEY",
+          "examples": [
+            {
+              "en": "I have to go home.",
+              "ta": "நான் வீட்டுக்கு போகணும் da."
+            },
+            {
+              "en": "We have to attend the meeting.",
+              "ta": "நாங்க meeting-க்கு போகணும் pa."
+            },
+            {
+              "en": "You have to practice English daily.",
+              "ta": "Nee daily English practice pannaணும்."
+            },
+            {
+              "en": "They have to study for the exam.",
+              "ta": "Avanga exam-ku படிக்கணும்."
+            }
+          ]
         },
         {
           "id": "w1d1-r05",
+          "type": "example",
+          "title": "Examples — HE / SHE / IT",
+          "examples": [
+            {
+              "en": "He has to wake up early.",
+              "ta": "Avan seekiram ezhணும் — HAS TO!"
+            },
+            {
+              "en": "She has to go to the office.",
+              "ta": "Aval office-ku pogaணும்."
+            },
+            {
+              "en": "It has to stop here.",
+              "ta": "Idhu inga nikkணும் — It na HAS TO."
+            },
+            {
+              "en": "He has to call me now.",
+              "ta": "Avan ippo enakku call pannaணும்."
+            }
+          ]
+        },
+        {
+          "id": "w1d1-bonus",
+          "type": "bonus",
+          "title": "Bonus free examples",
+          "locked": true,
+          "rewardKey": "bonus:w1d1",
+          "body": "Watch a short ad to unlock 3 extra real-life examples.",
+          "examples": [
+            {
+              "en": "I have to catch the 8 o'clock bus.",
+              "ta": "Naan 8 manikku bus pidikkanum — series paakanum na seekiram kelambanum!"
+            },
+            {
+              "en": "She has to submit the form today.",
+              "ta": "Aval innaikku form submit pannanum, illana problem dhaan."
+            },
+            {
+              "en": "We have to save money every month.",
+              "ta": "Naanga ovvoru maasamum money save pannanum pa."
+            }
+          ]
+        },
+        {
+          "id": "w1d1-s1-s1",
           "type": "mcq",
           "xp": 10,
+          "testSet": 1,
+          "question": {
+            "prompt": "I ___ go home today.",
+            "options": [
+              "have to",
+              "has to",
+              "can to",
+              "having"
+            ],
+            "correctIndex": 0,
+            "answer": "have to",
+            "hintTa": "Paaru, easy dhaan 😎 I, We, You, They vandha HAVE TO dhaan varum. He/She/It vandha mattum HAS TO.",
+            "hintEn": "I/We/You/They → HAVE TO",
+            "explanation": "I have to go home today."
+          }
+        },
+        {
+          "id": "w1d1-s1-s2",
+          "type": "mcq",
+          "xp": 10,
+          "testSet": 1,
           "question": {
             "prompt": "She ___ wake up early.",
-            "options": ["have to", "has to", "can to", "have"],
+            "options": [
+              "have to",
+              "has to",
+              "can to",
+              "have"
+            ],
             "correctIndex": 1,
             "answer": "has to",
-            "hintEn": "He / She / It take HAS TO.",
-            "hintTa": "He, She, It வுடன் HAS TO வரும்.",
+            "hintTa": "Paaru, easy dhaan 😎 She vandha HAS TO. S konjam extra letter 's' serthukko, avlodhaan.",
+            "hintEn": "He/She/It → HAS TO",
             "explanation": "She has to wake up early."
           }
         },
         {
-          "id": "w1d1-r06",
+          "id": "w1d1-s1-s3",
           "type": "fillBlank",
           "xp": 10,
+          "testSet": 1,
           "question": {
-            "prompt": "He ___ to go to the hospital.",
+            "prompt": "He ___ to go to the office.",
             "answer": "has",
-            "hintEn": "He / She / It + HAS TO.",
-            "hintTa": "He, She, It வுடன் HAS TO.",
-            "explanation": "He has to go to the hospital."
+            "hintTa": "He/She/It kooda HAS TO. Inga 'to' already iruku, nee 'has' mattum sollu.",
+            "hintEn": "He → HAS + to",
+            "explanation": "He has to go to the office."
           }
         },
         {
-          "id": "w1d1-r07",
-          "type": "concept",
-          "title": "CAN",
-          "formula": "S + CAN + V1\nQUESTION: CAN + S + V1?",
-          "body": "CAN shows ability or possibility.\nI can swim. She can speak English.\nCan you swim?",
-          "tamilHint": "ஒன்றை செய்ய முடியும் என்று சொல்ல CAN பயன்படுத்துவோம். எல்லா subjects-க்கும் CAN மட்டும் மாறாமல் இருக்கும்."
-        },
-        {
-          "id": "w1d1-r08",
-          "type": "example",
-          "title": "CAN in action",
-          "examples": [
-            { "en": "I can swim fast.", "ta": "என்னால் வேகமாக நீந்த முடியும்." },
-            { "en": "She can speak English.", "ta": "அவளால் ஆங்கிலம் பேச முடியும்." },
-            { "en": "We can win this match.", "ta": "நாங்கள் இந்த ஆட்டத்தில் வெல்ல முடியும்." },
-            { "en": "He can drive a car.", "ta": "அவனால் கார் ஓட்ட முடியும்." }
-          ]
-        },
-        {
-          "id": "w1d1-r09",
-          "type": "mcq",
-          "xp": 10,
-          "question": {
-            "prompt": "___ you swim?",
-            "options": ["Can", "Do", "Are", "Have"],
-            "correctIndex": 0,
-            "answer": "Can",
-            "hintEn": "A question about ability starts with CAN.",
-            "hintTa": "திறனைப் பற்றிய கேள்வி CAN-ல் தொடங்கும்.",
-            "explanation": "Can you swim?"
-          }
-        },
-        {
-          "id": "w1d1-r10",
+          "id": "w1d1-s1-s4",
           "type": "fillBlank",
           "xp": 10,
+          "testSet": 1,
           "question": {
-            "prompt": "I ___ speak English.",
-            "answer": "can",
-            "hintEn": "CAN never changes with the subject.",
-            "hintTa": "Subject எதுவாக இருந்தாலும் CAN மாறாது.",
-            "explanation": "I can speak English."
+            "prompt": "They ___ study today.",
+            "answer": "have",
+            "hintTa": "They na neraya per. Adhaala HAVE TO. 'has to' ellam orutharukku dhaan pa.",
+            "hintEn": "They → HAVE",
+            "explanation": "They have to study today."
           }
         },
         {
-          "id": "w1d1-r11",
+          "id": "w1d1-s1-s5",
+          "type": "dragDrop",
+          "xp": 10,
+          "testSet": 1,
+          "question": {
+            "prompt": "Sort the words: I have to go home",
+            "tokens": [
+              "home",
+              "to",
+              "have",
+              "I",
+              "go"
+            ],
+            "answerTokens": [
+              "I",
+              "have",
+              "to",
+              "go",
+              "home"
+            ],
+            "answer": "I have to go home",
+            "hintTa": "First yaaru? I. Approm HAVE TO, pinna go home. Sentence ready!",
+            "hintEn": "I + have to + go home",
+            "explanation": "I have to go home"
+          }
+        },
+        {
+          "id": "w1d1-s1-s6",
+          "type": "dragDrop",
+          "xp": 10,
+          "testSet": 1,
+          "question": {
+            "prompt": "Sort the words: She has to wake up early",
+            "tokens": [
+              "early",
+              "has",
+              "She",
+              "up",
+              "wake",
+              "to"
+            ],
+            "answerTokens": [
+              "She",
+              "has",
+              "to",
+              "wake",
+              "up",
+              "early"
+            ],
+            "answer": "She has to wake up early",
+            "hintTa": "She vandha HAS TO nu nyabagam vechuko. Wake up early — full phrase.",
+            "hintEn": "She + has to + wake up early",
+            "explanation": "She has to wake up early"
+          }
+        },
+        {
+          "id": "w1d1-s1-s7",
+          "type": "matching",
+          "xp": 10,
+          "testSet": 1,
+          "question": {
+            "prompt": "Match the sentence with its Tamil meaning",
+            "pairs": [
+              {
+                "left": "I have to go home.",
+                "right": "நான் வீட்டுக்கு போகணும்."
+              },
+              {
+                "left": "She has to wake up early.",
+                "right": "அவள் சீக்கிரம் எழணும்."
+              },
+              {
+                "left": "We have to study.",
+                "right": "நாங்க படிக்கணும்."
+              },
+              {
+                "left": "He has to work.",
+                "right": "அவன் வேலைக்கு போகணும்."
+              }
+            ],
+            "rightShuffled": [
+              "அவன் வேலைக்கு போகணும்.",
+              "நாங்க படிக்கணும்.",
+              "நான் வீட்டுக்கு போகணும்.",
+              "அவள் சீக்கிரம் எழணும்."
+            ],
+            "answer": "matched",
+            "hintTa": "Tamil meaning-a padichu match pannu. HAVE TO = '…ணும் / வேண்டும்'.",
+            "hintEn": "HAVE TO = must / வேண்டும்",
+            "explanation": "I have to go home. → நான் வீட்டுக்கு போகணும்.; She has to wake up early. → அவள் சீக்கிரம் எழணும்.; We have to study. → நாங்க படிக்கணும்.; He has to work. → அவன் வேலைக்கு போகணும்."
+          }
+        },
+        {
+          "id": "w1d1-s1-s8",
+          "type": "matching",
+          "xp": 10,
+          "testSet": 1,
+          "question": {
+            "prompt": "Match the sentence with its Tamil meaning (2)",
+            "pairs": [
+              {
+                "left": "You have to practice daily.",
+                "right": "நீ தினமும் practice பண்ணணும்."
+              },
+              {
+                "left": "It has to stop here.",
+                "right": "இது இங்க நிக்கணும்."
+              },
+              {
+                "left": "They have to wait.",
+                "right": "அவங்க காத்திருக்கணும்."
+              },
+              {
+                "left": "I have to eat now.",
+                "right": "நான் இப்ப சாப்பிடணும்."
+              }
+            ],
+            "rightShuffled": [
+              "அவங்க காத்திருக்கணும்.",
+              "நான் இப்ப சாப்பிடணும்.",
+              "இது இங்க நிக்கணும்.",
+              "நீ தினமும் practice பண்ணணும்."
+            ],
+            "answer": "matched",
+            "hintTa": "It vandha HAS TO, sila per vandha HAVE TO. Adha vechu match pannu.",
+            "hintEn": "It → HAS TO; others → HAVE TO",
+            "explanation": "You have to practice daily. → நீ தினமும் practice பண்ணணும்.; It has to stop here. → இது இங்க நிக்கணும்.; They have to wait. → அவங்க காத்திருக்கணும்.; I have to eat now. → நான் இப்ப சாப்பிடணும்."
+          }
+        },
+        {
+          "id": "w1d1-s1-s9",
           "type": "write",
           "xp": 10,
+          "testSet": 1,
           "question": {
-            "prompt": "Write in English: நான் வீட்டுக்கு போக வேண்டும்.",
-            "answer": "I have to go home.",
-            "hintEn": "Use HAVE TO for necessity.",
-            "hintTa": "கட்டாயத்திற்கு HAVE TO பயன்படுத்துங்கள்.",
-            "explanation": "I have to go home."
+            "prompt": "Write in English: நான் வீட்டுக்கு போகணும்.",
+            "answer": "I have to go home",
+            "hintTa": "Naan = I. Poganum = have to go home. Full sentence ezhudhu.",
+            "hintEn": "I + have to + go home",
+            "explanation": "I have to go home"
           }
         },
         {
-          "id": "w1d1-r12",
-          "type": "concept",
-          "title": "HAVE TO vs CAN",
-          "formula": "HAVE TO = necessary\nCAN = able to",
-          "body": "HAVE TO is about duty or need.\nCAN is about ability.\nI have to study. (it is necessary)\nI can study. (I am able to)",
-          "tamilHint": "HAVE TO = செய்ய வேண்டியது. CAN = செய்ய முடியும்."
+          "id": "w1d1-s1-s10",
+          "type": "write",
+          "xp": 10,
+          "testSet": 1,
+          "question": {
+            "prompt": "Write in English: அவள் சீக்கிரம் எழணும்.",
+            "answer": "She has to wake up early",
+            "hintTa": "Aval = She. She kooda HAS TO varum, marandhuraadha!",
+            "hintEn": "She + has to + wake up early",
+            "explanation": "She has to wake up early"
+          }
         },
         {
-          "id": "w1d1-r13",
+          "id": "w1d1-gate2",
+          "type": "adGate",
+          "title": "Test Set 2",
+          "testSet": 2,
+          "locked": true,
+          "rewardKey": "set:w1d1s2",
+          "body": "[CAUTION] Set 1 mudinjadhu! Marupadiyum test panna Set 2 — same topic, pudhu questions. Oru short ad paathu unlock pannu, rotate pannalam."
+        },
+        {
+          "id": "w1d1-s2-s1",
           "type": "mcq",
           "xp": 10,
+          "testSet": 2,
           "question": {
-            "prompt": "We ___ attend the meeting. It is necessary.",
-            "options": ["can", "have to", "has to", "are"],
+            "prompt": "We ___ attend the meeting.",
+            "options": [
+              "has to",
+              "have to",
+              "can to",
+              "had"
+            ],
             "correctIndex": 1,
             "answer": "have to",
-            "hintEn": "Necessary means HAVE TO.",
-            "hintTa": "கட்டாயம் என்றால் HAVE TO.",
+            "hintTa": "We na 'naanga'. Neraya per, adhaala HAVE TO. Meeting attend pannanum nu kattayam.",
+            "hintEn": "We → HAVE TO",
             "explanation": "We have to attend the meeting."
-          }
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
         },
         {
-          "id": "w1d1-r14",
+          "id": "w1d1-s2-s2",
+          "type": "mcq",
+          "xp": 10,
+          "testSet": 2,
+          "question": {
+            "prompt": "It ___ stop here.",
+            "options": [
+              "have to",
+              "has to",
+              "can",
+              "haves"
+            ],
+            "correctIndex": 1,
+            "answer": "has to",
+            "hintTa": "It = 'idhu'. Oru vishayam, sublic. HAS TO dhaan correct.",
+            "hintEn": "It → HAS TO",
+            "explanation": "It has to stop here."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-s2-s3",
+          "type": "fillBlank",
+          "xp": 10,
+          "testSet": 2,
+          "question": {
+            "prompt": "You ___ to practice English.",
+            "answer": "have",
+            "hintTa": "You = nee/neenga. Rendume HAVE TO. Easy dhaan pa.",
+            "hintEn": "You → HAVE",
+            "explanation": "You have to practice English."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-s2-s4",
+          "type": "fillBlank",
+          "xp": 10,
+          "testSet": 2,
+          "question": {
+            "prompt": "He ___ to wait a minute.",
+            "answer": "has",
+            "hintTa": "He = avan. HAS TO mattum. 'to' iruku, 'has' podu.",
+            "hintEn": "He → HAS",
+            "explanation": "He has to wait a minute."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-s2-s5",
+          "type": "dragDrop",
+          "xp": 10,
+          "testSet": 2,
+          "question": {
+            "prompt": "Sort: We have to catch the bus",
+            "tokens": [
+              "bus",
+              "catch",
+              "have",
+              "We",
+              "the",
+              "to"
+            ],
+            "answerTokens": [
+              "We",
+              "have",
+              "to",
+              "catch",
+              "the",
+              "bus"
+            ],
+            "answer": "We have to catch the bus",
+            "hintTa": "We → have to. Catch the bus. Kandippa inga varaும், bayapadadha.",
+            "hintEn": "We + have to + catch the bus",
+            "explanation": "We have to catch the bus"
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-s2-s6",
+          "type": "dragDrop",
+          "xp": 10,
+          "testSet": 2,
+          "question": {
+            "prompt": "Sort: He has to go to work",
+            "tokens": [
+              "work",
+              "has",
+              "to",
+              "He",
+              "go"
+            ],
+            "answerTokens": [
+              "He",
+              "has",
+              "to",
+              "go",
+              "work"
+            ],
+            "answer": "He has to go work",
+            "hintTa": "He = HAS TO. Apram go to work.",
+            "hintEn": "He + has to + go to work",
+            "explanation": "He has to go work"
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-s2-s7",
+          "type": "matching",
+          "xp": 10,
+          "testSet": 2,
+          "question": {
+            "prompt": "Match English ↔ Tamil meaning",
+            "pairs": [
+              {
+                "left": "We have to attend the meeting.",
+                "right": "நாங்க meeting-க்கு போகணும்."
+              },
+              {
+                "left": "It has to stop here.",
+                "right": "இது இங்க நிக்கணும்."
+              },
+              {
+                "left": "You have to practice English.",
+                "right": "நீ English practice பண்ணணும்."
+              },
+              {
+                "left": "He has to wait a minute.",
+                "right": "அவன் ஒரு நிமிஷம் wait பண்ணணும்."
+              }
+            ],
+            "rightShuffled": [
+              "நீ English practice பண்ணணும்.",
+              "அவன் ஒரு நிமிஷம் wait பண்ணணும்.",
+              "நாங்க meeting-க்கு போகணும்.",
+              "இது இங்க நிக்கணும்."
+            ],
+            "answer": "matched",
+            "hintTa": "Meaning-a vechu dhaan match. Subject vechum kandupudikkalaam.",
+            "hintEn": "Match by meaning",
+            "explanation": "We have to attend the meeting. → நாங்க meeting-க்கு போகணும்.; It has to stop here. → இது இங்க நிக்கணும்.; You have to practice English. → நீ English practice பண்ணணும்.; He has to wait a minute. → அவன் ஒரு நிமிஷம் wait பண்ணணும்."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-s2-s8",
+          "type": "matching",
+          "xp": 10,
+          "testSet": 2,
+          "question": {
+            "prompt": "Match English ↔ Tamil meaning (2)",
+            "pairs": [
+              {
+                "left": "I have to catch the bus.",
+                "right": "நான் bus பிடிக்கணும்."
+              },
+              {
+                "left": "She has to go to work.",
+                "right": "அவள் வேலைக்கு போகணும்."
+              },
+              {
+                "left": "They have to hurry.",
+                "right": "அவங்க அவசரமா போகணும்."
+              },
+              {
+                "left": "He has to call me.",
+                "right": "அவன் என்னை call பண்ணணும்."
+              }
+            ],
+            "rightShuffled": [
+              "அவள் வேலைக்கு போகணும்.",
+              "அவங்க அவசரமா போகணும்.",
+              "நான் bus பிடிக்கணும்.",
+              "அவன் என்னை call பண்ணணும்."
+            ],
+            "answer": "matched",
+            "hintTa": "Hurry = avasaram. Call = phone. Word purinjudha? Match pannidu.",
+            "hintEn": "Match by meaning",
+            "explanation": "I have to catch the bus. → நான் bus பிடிக்கணும்.; She has to go to work. → அவள் வேலைக்கு போகணும்.; They have to hurry. → அவங்க அவசரமா போகணும்.; He has to call me. → அவன் என்னை call பண்ணணும்."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-s2-s9",
           "type": "write",
           "xp": 10,
+          "testSet": 2,
           "question": {
-            "prompt": "Write in English: என்னால் ஆங்கிலம் பேச முடியும்.",
-            "answer": "I can speak English.",
-            "hintEn": "Use CAN for ability.",
-            "hintTa": "முடியும் என்பதற்கு CAN.",
-            "explanation": "I can speak English."
-          }
+            "prompt": "Write in English: நாங்க meeting-க்கு போகணும்.",
+            "answer": "We have to attend the meeting",
+            "hintTa": "Naanga = We → HAVE TO. Attend the meeting.",
+            "hintEn": "We + have to + attend…",
+            "explanation": "We have to attend the meeting"
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-s2-s10",
+          "type": "write",
+          "xp": 10,
+          "testSet": 2,
+          "question": {
+            "prompt": "Write in English: அவன் ஒரு நிமிஷம் wait பண்ணணும்.",
+            "answer": "He has to wait a minute",
+            "hintTa": "Avan = He → HAS TO. Marandhuraadha.",
+            "hintEn": "He + has to + wait…",
+            "explanation": "He has to wait a minute"
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s2"
+        },
+        {
+          "id": "w1d1-gate3",
+          "type": "adGate",
+          "title": "Test Set 3",
+          "testSet": 3,
+          "locked": true,
+          "rewardKey": "set:w1d1s3",
+          "body": "Set 3 — last set! Ad paathu unlock pannidu. Score Set 1-laye dhaan count aagum, idha practice-ku mattum."
+        },
+        {
+          "id": "w1d1-s3-s1",
+          "type": "mcq",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "They ___ finish their homework.",
+            "options": [
+              "has to",
+              "have to",
+              "had to",
+              "having"
+            ],
+            "correctIndex": 1,
+            "answer": "have to",
+            "hintTa": "They = avanga, neraya per. HAVE TO dhaan.",
+            "hintEn": "They → HAVE TO",
+            "explanation": "They have to finish their homework."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s2",
+          "type": "mcq",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "She ___ go to the hospital.",
+            "options": [
+              "have to",
+              "has to",
+              "can to",
+              "has"
+            ],
+            "correctIndex": 1,
+            "answer": "has to",
+            "hintTa": "She = aval. Oru aalu na HAS TO.",
+            "hintEn": "She → HAS TO",
+            "explanation": "She has to go to the hospital."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s3",
+          "type": "fillBlank",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "I ___ to finish my homework.",
+            "answer": "have",
+            "hintTa": "I = naan. HAVE TO. 'to' iruku, 'have' sollu.",
+            "hintEn": "I → HAVE",
+            "explanation": "I have to finish my homework."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s4",
+          "type": "fillBlank",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "It ___ to rain today.",
+            "answer": "has",
+            "hintTa": "It = idhu (mazhai). HAS TO varum.",
+            "hintEn": "It → HAS",
+            "explanation": "It has to rain today."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s5",
+          "type": "dragDrop",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "Sort: They have to finish homework",
+            "tokens": [
+              "homework",
+              "finish",
+              "They",
+              "have",
+              "to"
+            ],
+            "answerTokens": [
+              "They",
+              "have",
+              "to",
+              "finish",
+              "homework"
+            ],
+            "answer": "They have to finish homework",
+            "hintTa": "They → have to finish homework. Straight order dhaan.",
+            "hintEn": "They + have to + finish…",
+            "explanation": "They have to finish homework"
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s6",
+          "type": "dragDrop",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "Sort: She has to go to hospital",
+            "tokens": [
+              "hospital",
+              "to",
+              "She",
+              "go",
+              "has"
+            ],
+            "answerTokens": [
+              "She",
+              "has",
+              "to",
+              "go",
+              "hospital"
+            ],
+            "answer": "She has to go hospital",
+            "hintTa": "She HAS TO. Go to hospital.",
+            "hintEn": "She + has to + go…",
+            "explanation": "She has to go hospital"
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s7",
+          "type": "matching",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "Match English ↔ Tamil meaning",
+            "pairs": [
+              {
+                "left": "They have to finish homework.",
+                "right": "அவங்க homework முடிக்கணும்."
+              },
+              {
+                "left": "She has to go to hospital.",
+                "right": "அவள் hospital-க்கு போகணும்."
+              },
+              {
+                "left": "I have to finish my homework.",
+                "right": "நான் என் homework முடிக்கணும்."
+              },
+              {
+                "left": "It has to rain today.",
+                "right": "இன்னைக்கு மழை பெய்யணும்."
+              }
+            ],
+            "rightShuffled": [
+              "நான் என் homework முடிக்கணும்.",
+              "இது இன்னைக்கு மழை பெய்யணும்.",
+              "அவங்க homework முடிக்கணும்.",
+              "அவள் hospital-க்கு போகணும்."
+            ],
+            "answer": "matched",
+            "hintTa": "Homework, hospital, mazhai — meaning thaan clue.",
+            "hintEn": "Match by meaning",
+            "explanation": "They have to finish homework. → அவங்க homework முடிக்கணும்.; She has to go to hospital. → அவள் hospital-க்கு போகணும்.; I have to finish my homework. → நான் என் homework முடிக்கணும்.; It has to rain today. → இன்னைக்கு மழை பெய்யணும்."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s8",
+          "type": "matching",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "Match English ↔ Tamil meaning (2)",
+            "pairs": [
+              {
+                "left": "You have to be ready.",
+                "right": "நீ ready-aa இருக்கணும்."
+              },
+              {
+                "left": "He has to pay now.",
+                "right": "அவன் இப்பவே pay பண்ணணும்."
+              },
+              {
+                "left": "We have to leave now.",
+                "right": "நாங்க இப்ப கிளம்பணும்."
+              },
+              {
+                "left": "She has to call home.",
+                "right": "அவள் வீட்டுக்கு call பண்ணணும்."
+              }
+            ],
+            "rightShuffled": [
+              "நாங்க இப்ப கிளம்பணும்.",
+              "அவள் வீட்டுக்கு call பண்ணணும்.",
+              "நீ ready-aa இருக்கணும்.",
+              "அவன் இப்பவே pay பண்ணணும்."
+            ],
+            "answer": "matched",
+            "hintTa": "Leave = kelambanum, pay = money kudukanum. Purinjudhu la?",
+            "hintEn": "Match by meaning",
+            "explanation": "You have to be ready. → நீ ready-aa இருக்கணும்.; He has to pay now. → அவன் இப்பவே pay பண்ணணும்.; We have to leave now. → நாங்க இப்ப கிளம்பணும்.; She has to call home. → அவள் வீட்டுக்கு call பண்ணணும்."
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s9",
+          "type": "write",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "Write in English: அவங்க homework முடிக்கணும்.",
+            "answer": "They have to finish homework",
+            "hintTa": "Avanga = They → HAVE TO. Finish homework.",
+            "hintEn": "They + have to + finish…",
+            "explanation": "They have to finish homework"
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
+        },
+        {
+          "id": "w1d1-s3-s10",
+          "type": "write",
+          "xp": 10,
+          "testSet": 3,
+          "question": {
+            "prompt": "Write in English: அவள் hospital-க்கு போகணும்.",
+            "answer": "She has to go to hospital",
+            "hintTa": "Aval = She → HAS TO.",
+            "hintEn": "She + has to + go…",
+            "explanation": "She has to go to hospital"
+          },
+          "locked": true,
+          "rewardKey": "set:w1d1s3"
         },
         {
           "id": "w1d1-result",
@@ -193,9 +849,18 @@
           "type": "example",
           "title": "CAN'T in action",
           "examples": [
-            { "en": "I can't swim.", "ta": "என்னால் நீந்த முடியாது." },
-            { "en": "He can't come today.", "ta": "அவன் இன்று வர முடியாது." },
-            { "en": "We can't go there.", "ta": "நாங்கள் அங்கே போக முடியாது." }
+            {
+              "en": "I can't swim.",
+              "ta": "என்னால் நீந்த முடியாது."
+            },
+            {
+              "en": "He can't come today.",
+              "ta": "அவன் இன்று வர முடியாது."
+            },
+            {
+              "en": "We can't go there.",
+              "ta": "நாங்கள் அங்கே போக முடியாது."
+            }
           ]
         },
         {
@@ -204,7 +869,12 @@
           "xp": 10,
           "question": {
             "prompt": "He ___ come today. He is busy.",
-            "options": ["can", "can't", "could", "should"],
+            "options": [
+              "can",
+              "can't",
+              "could",
+              "should"
+            ],
             "correctIndex": 1,
             "answer": "can't",
             "hintEn": "Not possible = CAN'T.",
@@ -226,7 +896,12 @@
           "xp": 10,
           "question": {
             "prompt": "I ___ catch the bus yesterday.",
-            "options": ["can", "could", "should", "have to"],
+            "options": [
+              "can",
+              "could",
+              "should",
+              "have to"
+            ],
             "correctIndex": 1,
             "answer": "could",
             "hintEn": "Yesterday means past - use COULD.",

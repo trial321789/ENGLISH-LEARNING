@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/week.dart';
+import '../../../data/repositories/content_repository.dart';
 import '../../../data/services/progress_service.dart';
+import '../../feed/presentation/reel_feed_screen.dart';
 
 class RoadmapScreen extends StatelessWidget {
   const RoadmapScreen({
@@ -26,14 +28,29 @@ class RoadmapScreen extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
           for (final day in week.days) ...[
-            _DayTile(
-              day: day.day,
-              title: day.title,
-              subtitle: day.subtitle,
-              completed: progressService.isDayCompleted(week.week, day.day),
-              locked: day.day > 1 &&
-                  !progressService.isDayCompleted(week.week, day.day - 1),
-            ),
+            Builder(builder: (context) {
+              final locked = day.day > 1 &&
+                  !progressService.isDayCompleted(week.week, day.day - 1);
+              return _DayTile(
+                day: day.day,
+                title: day.title,
+                subtitle: day.subtitle,
+                completed: progressService.isDayCompleted(week.week, day.day),
+                locked: locked,
+                score: progressService.dayScore(week.week, day.day),
+                onTap: locked
+                    ? null
+                    : () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => ReelFeedScreen(
+                              contentRepository: ContentRepository(),
+                              progressService: progressService,
+                              dayNumber: day.day,
+                            ),
+                          ),
+                        ),
+              );
+            }),
             const SizedBox(height: 12),
           ],
           const SizedBox(height: 8),
@@ -74,6 +91,8 @@ class _DayTile extends StatelessWidget {
     required this.subtitle,
     required this.completed,
     required this.locked,
+    this.score = 0,
+    this.onTap,
   });
 
   final int day;
@@ -81,6 +100,8 @@ class _DayTile extends StatelessWidget {
   final String subtitle;
   final bool completed;
   final bool locked;
+  final int score;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +114,10 @@ class _DayTile extends StatelessWidget {
 
     return Opacity(
       opacity: locked ? 0.55 : 1,
-      child: Container(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.05),
@@ -147,6 +171,14 @@ class _DayTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(subtitle, style: theme.textTheme.bodyMedium),
                   ],
+                  if (score > 0)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text('Score: $score% ${completed ? '✅ passed (>70%)' : '(need >70% to unlock next)'}',
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: completed ? AppColors.success : AppColors.accent)),
+                    ),
                 ],
               ),
             ),
@@ -155,6 +187,7 @@ class _DayTile extends StatelessWidget {
               color: accent,
             ),
           ],
+        ),
         ),
       ),
     );

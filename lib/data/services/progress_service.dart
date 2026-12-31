@@ -6,30 +6,75 @@ class ProgressService {
   static const String _streakKey = 'streak';
   static const String _lastActiveKey = 'last_active';
   static const String _completedDaysKey = 'completed_days';
+  static const String _dayScoresKey = 'day_scores';
+  static const String _unlockedRewardsKey = 'unlocked_rewards';
+
+  /// A day unlocks the next day only when the free test set scores
+  /// strictly above this percentage (70 → need 71%+, i.e. 8/10).
+  static const int passThreshold = 70;
 
   SharedPreferences? _prefs;
 
   int _xp = 0;
   int _streak = 0;
   final Set<String> _completedDays = <String>{};
+  final Map<String, int> _dayScores = <String, int>{};
+  final Set<String> _unlockedRewards = <String>{};
 
   int get xp => _xp;
   int get streak => _streak;
   Set<String> get completedDays => Set.unmodifiable(_completedDays);
+  Map<String, int> get dayScores => Map.unmodifiable(_dayScores);
+  Set<String> get unlockedRewards => Set.unmodifiable(_unlockedRewards);
+
+  int dayScore(int week, int day) => _dayScores['w${week}d$day'] ?? 0;
+  bool passedDay(int week, int day) =>
+      dayScore(week, day) > passThreshold;
+  bool isRewardUnlocked(String key) => _unlockedRewards.contains(key);
 
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
     _xp = _prefs?.getInt(_xpKey) ?? 0;
     _streak = _prefs?.getInt(_streakKey) ?? 0;
     _completedDays.addAll(_prefs?.getStringList(_completedDaysKey) ?? const []);
+    _unlockedRewards
+        .addAll(_prefs?.getStringList(_unlockedRewardsKey) ?? const []);
+    for (final entry
+        in _prefs?.getStringList(_dayScoresKey) ?? const <String>[]) {
+      final sep = entry.lastIndexOf('=');
+      if (sep > 0) {
+        _dayScores[entry.substring(0, sep)] =
+            int.tryParse(entry.substring(sep + 1)) ?? 0;
+      }
+    }
     _updateStreak();
   }
 
   bool isDayCompleted(int week, int day) =>
       _completedDays.contains('w${week}d$day');
 
+  /// Records the free-set score % for a day; passing (>70) completes it.
+  Future<void> recordDayResult({
+    required int week,
+    required int day,
+    required int scorePercent,
+  }) async {
+    final key = 'w${week}d$day';
+    if (scorePercent > (_dayScores[key] ?? 0)) {
+      _dayScores[key] = scorePercent;
+    }
+    if (passedDay(week, day)) _completedDays.add(key);
+    await _save();
+  }
+
   Future<void> completeDay({required int week, required int day}) async {
     _completedDays.add('w${week}d$day');
+    await _save();
+  }
+
+  /// Unlocks a rewarded-ad-gated item (test set / bonus / hint clue).
+  Future<void> unlockReward(String key) async {
+    _unlockedRewards.add(key);
     await _save();
   }
 
@@ -66,5 +111,11 @@ class ProgressService {
     await prefs.setInt(_xpKey, _xp);
     await prefs.setInt(_streakKey, _streak);
     await prefs.setStringList(_completedDaysKey, _completedDays.toList());
+    await prefs.setStringList(
+      _dayScoresKey,
+      _dayScores.entries.map((e) => '${e.key}=${e.value}').toList(),
+    );
+    await prefs.setStringList(
+        _unlockedRewardsKey, _unlockedRewards.toList());
   }
 }

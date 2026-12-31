@@ -13,15 +13,16 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.1.0 - skeleton)
+## Current status (v0.2.0 - scroll feed)
 
-- Reel feed engine with vertical paging
-- Reel types: hook, concept, example, MCQ, fill blank, write, paywall, result
-- Week 1 Day 1 content (HAVE TO & CAN) as sample JSON
-- XP, streak and completed-day tracking (local)
-- Roadmap and profile screens
-- Paywall reel UI (billing not wired yet)
-- Rewarded-ad placeholders (AdMob not wired yet)
+- Continuous vertical **scroll** feed (no slides/PageView) with animated fun background
+- Card flow per day: hook → concept I/We/You/They → concept He/She/It → examples (both groups) → bonus examples (ad-locked) → **3 test sets × 10 questions**
+- 5 question types × 2 each per set: choosing, fill, drag & drop, matching, write — taught with spoken-Tamil (Tanglish) explanations
+- Set 1 free; Sets 2/3 + bonus examples + question clues unlock via rewarded-ad placeholder (`lib/shared/widgets/ad_widgets.dart`, fake 5s ad — swap for AdMob)
+- Bottom banner ad placeholder fixed on the feed
+- **>70% in Set 1 unlocks the next day** (persisted score + roadmap lock)
+- XP, streak, scores, ad unlocks persisted locally (`ProgressService`)
+- Paywall reel UI retained (billing not wired yet)
 
 ## Project structure
 

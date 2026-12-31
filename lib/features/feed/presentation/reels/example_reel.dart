@@ -25,34 +25,33 @@ class ExampleReel extends StatelessWidget {
         const SizedBox(height: 10),
         Text(reel.title ?? 'Examples', style: theme.textTheme.headlineMedium),
         const SizedBox(height: 18),
-        Expanded(
-          child: ListView.separated(
-            padding: EdgeInsets.zero,
-            itemCount: reel.examples.length,
-            separatorBuilder: (context, index) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final example = reel.examples[index];
-              return Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.05),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(example.en, style: theme.textTheme.bodyLarge),
-                    if (tamilHints && example.ta.isNotEmpty) ...[
-                      const SizedBox(height: 4),
-                      Text(example.ta, style: theme.textTheme.bodyMedium),
-                    ],
+        // Plain Column (not ListView): cards live inside the outer
+        // scroll feed, nested scrolling would fight the finger.
+        for (var i = 0; i < reel.examples.length; i++) ...[
+          if (i > 0) const SizedBox(height: 12),
+          Builder(builder: (context) {
+            final example = reel.examples[i];
+            return Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(example.en, style: theme.textTheme.bodyLarge),
+                  if (tamilHints && example.ta.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(example.ta, style: theme.textTheme.bodyMedium),
                   ],
-                ),
-              );
-            },
-          ),
-        ),
+                ],
+              ),
+            );
+          }),
+        ],
         const SizedBox(height: 12),
         const SwipeHint(),
       ],
