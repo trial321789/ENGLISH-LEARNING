@@ -32,7 +32,7 @@ class ResultReel extends StatelessWidget {
         Text(passed ? 'DAY PASSED 🎉' : 'DAY NOT PASSED YET', style: theme.textTheme.labelLarge),
         const SizedBox(height: 10),
         Text(
-          passed ? 'Super da! Next day unlocked 🔓' : 'Konjam practice pannalam 💪',
+          passed ? 'சூப்பர் டா! Next day unlocked 🔓' : 'கொஞ்சம் practice பண்ணலாம் 💪',
           style: theme.textTheme.displayMedium,
         ),
         const SizedBox(height: 16),

@@ -25,6 +25,16 @@ void main() {
     expect(ps.isDayUnlocked(1, 3), isFalse);
   });
 
+  test('mistake notebook: wrong recorded, correct clears', () async {
+    final ps = ProgressService();
+    await ps.recordWrong('w1d1-s1-c0');
+    await ps.recordWrong('w1d1-s1-c0');
+    expect(ps.wrongCount, 1);
+    expect(ps.wrongIds, contains('w1d1-s1-c0'));
+    await ps.clearWrong('w1d1-s1-c0');
+    expect(ps.wrongCount, 0);
+  });
+
   test('completing week 1 unlocks week 2; ad reward and purchase also unlock', () async {
     final ps = ProgressService();
     for (final d in weekInfoOf(1)!.days) {

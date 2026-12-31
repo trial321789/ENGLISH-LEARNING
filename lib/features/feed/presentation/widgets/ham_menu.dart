@@ -5,6 +5,7 @@ import '../../../../data/services/progress_service.dart';
 import '../../../../data/week_catalog.dart';
 import '../../../../shared/widgets/ad_widgets.dart';
 import '../../../dictionary/dictionary_screen.dart';
+import '../../../mistakes/mistake_notebook_screen.dart';
 import '../../../help/help_screen.dart';
 import '../../../settings/settings_screen.dart';
 
@@ -24,7 +25,7 @@ class HamMenu extends StatefulWidget {
   final ProgressService progressService;
   final int currentWeek;
   final int currentDay;
-  final void Function(int week, int day) onOpenDay;
+  final void Function(int week, int day, {bool testOut}) onOpenDay;
 
   @override
   State<HamMenu> createState() => _HamMenuState();
@@ -59,12 +60,23 @@ class _HamMenuState extends State<HamMenu> {
           'Unlock it by:\n'
           '• Completing the previous week (pass every day >70%),\n'
           '• Watching a short ad (placeholder), or\n'
-          '• Purchasing the app (placeholder — Play Billing soon).',
+          '• Purchasing the app (placeholder — Play Billing soon), or\n'
+          '• Testing out: pass Set 1 (>70%) day-by-day to skip ahead.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
             child: const Text('Later'),
+          ),
+          TextButton.icon(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              if (w.days.isNotEmpty) {
+                widget.onOpenDay(w.week, w.days.first.day, testOut: true);
+              }
+            },
+            icon: const Icon(Icons.fast_forward_rounded, size: 18),
+            label: const Text('Test out week'),
           ),
           TextButton.icon(
             onPressed: () async {
@@ -106,6 +118,14 @@ class _HamMenuState extends State<HamMenu> {
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
             child: const Text('Got it'),
+          ),
+          FilledButton.icon(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+              widget.onOpenDay(w.week, d.day, testOut: true);
+            },
+            icon: const Icon(Icons.fast_forward_rounded, size: 18),
+            label: const Text('Test out this day'),
           ),
         ],
       ),
@@ -154,10 +174,25 @@ class _HamMenuState extends State<HamMenu> {
               onTap: () => _open(const DictionaryScreen()),
             ),
             ListTile(
+              leading: const Icon(Icons.menu_book_rounded,
+                  color: AppColors.accent),
+              title: const Text('Mistake notebook 📓'),
+              subtitle: Text(
+                  _ps.wrongCount == 0
+                      ? 'Wrong answers land here for revision'
+                      : '${_ps.wrongCount} to revise — spaced repetition',
+                  style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+              trailing: _ps.wrongCount > 0
+                  ? Chip(label: Text('${_ps.wrongCount}'))
+                  : const Icon(Icons.chevron_right),
+              onTap: () =>
+                  _open(MistakeNotebookScreen(progressService: _ps)),
+            ),
+            ListTile(
               leading: const Icon(Icons.help_outline_rounded,
                   color: AppColors.accent),
               title: const Text('Help ❓'),
-              subtitle: const Text('Play tour — app explain pannum',
+              subtitle: const Text('Play tour — app-ஐ explain பண்ணும்',
                   style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
               trailing: const Icon(Icons.play_circle_outline),
               onTap: () => _open(const HelpScreen()),

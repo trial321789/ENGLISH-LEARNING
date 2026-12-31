@@ -33,6 +33,9 @@ void main() {
     expect(a.map((e) => e.word), b.map((e) => e.word));
     expect(a.map((e) => e.word), isNot(c.map((e) => e.word)));
     expect(a.map((e) => e.word).toSet().length, 12);
+    // Lemma dedupe: no run/runs-style repeats within a day.
+    final lemmas = a.map((e) => WordPackService.lemmaOf(e.word)).toSet();
+    expect(lemmas.length, 12);
   });
 
   test('version compare + pending quarterly update flow', () async {

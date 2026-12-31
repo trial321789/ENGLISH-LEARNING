@@ -13,7 +13,17 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v1.0.0 - review polish bundle)
+## Current status (v1.1.0 - suggestions bundle)
+
+- **Mistake notebook 📓** (☰ menu): wrong answers persist; one-tap spaced-repetition revision deck, correct answers clear themselves
+- **Speak & check 🎤**: dictate answers on fill/write questions (speech recognition, en-GB), auto-checked on final result
+- **Placement test-out 🚀**: locked day/week dialogs offer "Test out" — Set 1 only, >70% skips you ahead day-by-day
+- **Home-screen widget 🏠**: Today's Words widget (long-press home screen → Widgets → English Reels); refresh button in Settings
+- **Progress chart 📊** in Profile (per-day scores, green = passed) + **font-size setting** (Settings, applied app-wide instantly)
+- **One-scroll-one-card snapping** in the feed (custom `OneCardSnapPhysics`): a fling moves exactly one card and lands perfectly aligned
+- **All explanations in Tamil script slang** (Tanglish Latin converted to Tamil script across Weeks 1–5 hints/examples)
+
+## Previous (v1.0.0 - review polish bundle)
 
 - 🔴 Fixed: `INTERNET` permission added to release manifest (remote word-pack fetch now works in release/AAB builds, verified in merged manifest)
 - Version bumped to **1.0.0+1**; `pubspec.lock` committed; TTS switched to en-GB

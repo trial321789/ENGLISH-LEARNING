@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Notification word-delivery settings.
@@ -11,8 +12,14 @@ class SettingsService {
   static const String _intervalKey = 'notif_interval_hours';
   static const String _startKey = 'notif_start_hour';
   static const String _endKey = 'notif_end_hour';
+  static const String _textScaleKey = 'text_scale';
 
   bool enabled = false;
+
+  /// UI text scale (Settings → Font size). Notifier rebuilds MaterialApp.
+  final ValueNotifier<double> textScaleNotifier = ValueNotifier<double>(1.0);
+  double get textScale => textScaleNotifier.value;
+  set textScale(double v) => textScaleNotifier.value = v;
 
   /// 1 = hourly, 2, 4, 24 = daily once. Min gap is 1 hour.
   int intervalHours = 1;
@@ -25,6 +32,7 @@ class SettingsService {
     intervalHours = prefs.getInt(_intervalKey) ?? 1;
     startHour = prefs.getInt(_startKey) ?? 7;
     endHour = prefs.getInt(_endKey) ?? 19;
+    textScaleNotifier.value = prefs.getDouble(_textScaleKey) ?? 1.0;
   }
 
   Future<void> save() async {
@@ -33,6 +41,7 @@ class SettingsService {
     await prefs.setInt(_intervalKey, intervalHours);
     await prefs.setInt(_startKey, startHour);
     await prefs.setInt(_endKey, endHour);
+    await prefs.setDouble(_textScaleKey, textScale);
   }
 
   /// Max words delivered per day inside the window.

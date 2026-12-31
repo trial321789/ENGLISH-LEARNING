@@ -11,6 +11,7 @@ class ProgressService {
   static const String _dayScoresKey = 'day_scores';
   static const String _unlockedRewardsKey = 'unlocked_rewards';
   static const String _premiumKey = 'premium';
+  static const String _wrongIdsKey = 'wrong_question_ids';
 
   /// A day unlocks the next day only when the free test set scores
   /// strictly above this percentage (70 → need 71%+, i.e. 8/10).
@@ -23,12 +24,25 @@ class ProgressService {
   final Set<String> _completedDays = <String>{};
   final Map<String, int> _dayScores = <String, int>{};
   final Set<String> _unlockedRewards = <String>{};
+  final Set<String> _wrongIds = <String>{};
 
   int get xp => _xp;
   int get streak => _streak;
   Set<String> get completedDays => Set.unmodifiable(_completedDays);
   Map<String, int> get dayScores => Map.unmodifiable(_dayScores);
   Set<String> get unlockedRewards => Set.unmodifiable(_unlockedRewards);
+
+  /// Mistake notebook: ids of questions answered wrong (spaced revision).
+  Set<String> get wrongIds => Set.unmodifiable(_wrongIds);
+  int get wrongCount => _wrongIds.length;
+
+  Future<void> recordWrong(String reelId) async {
+    if (_wrongIds.add(reelId)) await _save();
+  }
+
+  Future<void> clearWrong(String reelId) async {
+    if (_wrongIds.remove(reelId)) await _save();
+  }
 
   int dayScore(int week, int day) => _dayScores['w${week}d$day'] ?? 0;
   bool passedDay(int week, int day) =>
@@ -77,6 +91,7 @@ class ProgressService {
     _unlockedRewards
         .addAll(_prefs?.getStringList(_unlockedRewardsKey) ?? const []);
     _premium = _prefs?.getBool(_premiumKey) ?? false;
+    _wrongIds.addAll(_prefs?.getStringList(_wrongIdsKey) ?? const []);
     for (final entry
         in _prefs?.getStringList(_dayScoresKey) ?? const <String>[]) {
       final sep = entry.lastIndexOf('=');
@@ -156,5 +171,6 @@ class ProgressService {
     await prefs.setStringList(
         _unlockedRewardsKey, _unlockedRewards.toList());
     await prefs.setBool(_premiumKey, _premium);
+    await prefs.setStringList(_wrongIdsKey, _wrongIds.toList());
   }
 }

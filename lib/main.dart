@@ -6,6 +6,7 @@ import 'data/repositories/content_repository.dart';
 import 'data/services/progress_service.dart';
 import 'data/services/settings_service.dart';
 import 'data/services/word_notification_service.dart';
+import 'data/services/home_widget_service.dart';
 import 'data/services/word_pack_service.dart';
 
 Future<void> main() async {
@@ -21,6 +22,7 @@ Future<void> main() async {
     await SettingsService.instance.init();
     await WordNotificationService.instance.init();
     unawaitedSafe(WordNotificationService.instance.reschedule());
+    unawaitedSafe(HomeWidgetService.instance.updateTodayWords());
   } catch (e) {
     if (kDebugMode) debugPrint('Notification setup skipped: $e');
   }

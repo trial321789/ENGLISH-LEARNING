@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/services/settings_service.dart';
 import '../../data/services/word_notification_service.dart';
+import '../../data/services/home_widget_service.dart';
 import '../../data/services/progress_backup_service.dart';
 import '../../data/services/word_pack_service.dart';
 import '../../shared/widgets/gradient_button.dart';
@@ -368,12 +369,59 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
           const SizedBox(height: 28),
+          const Text('Font size 🔤',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final opt in const [
+                (0.9, 'Small'),
+                (1.0, 'Normal'),
+                (1.15, 'Large'),
+                (1.3, 'XL'),
+              ])
+                ChoiceChip(
+                  label: Text(opt.$2),
+                  selected: (_settings.textScale - opt.$1).abs() < 0.01,
+                  onSelected: (_) async {
+                    _settings.textScale = opt.$1;
+                    await _settings.save();
+                    setState(() {});
+                  },
+                ),
+            ],
+          ),
+          const SizedBox(height: 28),
           _WordPackSection(onChanged: () => setState(() {})),
           const SizedBox(height: 28),
           _BackupSection(onChanged: () async {
             await _settings.init();
             await _saveAndReschedule();
           }),
+          const SizedBox(height: 28),
+          const Text('Home-screen widget 🏠',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          const Text(
+            'Long-press your home screen → Widgets → English Reels → Today\'s Words '
+            'to see today\'s words without opening the app.',
+            style: TextStyle(color: AppColors.textMuted),
+          ),
+          const SizedBox(height: 10),
+          GradientButton(
+            label: 'Refresh widget now',
+            icon: Icons.widgets_rounded,
+            onPressed: () async {
+              await HomeWidgetService.instance.updateTodayWords();
+              if (!mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                    content: Text('Home widget refreshed 🏠 (add it from Widgets menu)')),
+              );
+            },
+          ),
           const SizedBox(height: 28),
           const Text('About notifications',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),

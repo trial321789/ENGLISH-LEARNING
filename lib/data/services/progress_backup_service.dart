@@ -13,8 +13,9 @@ class ProgressBackupService {
   static const List<String> _keys = [
     'xp', 'streak', 'last_active', 'completed_days', 'day_scores',
     'unlocked_rewards', 'premium',
+    'wrong_question_ids',
     'notif_enabled', 'notif_interval_hours', 'notif_start_hour',
-    'notif_end_hour',
+    'notif_end_hour', 'text_scale',
     'word_pack_applied_version', 'word_pack_shown_version',
     'tour_seen_v1',
   ];
@@ -51,6 +52,8 @@ class ProgressBackupService {
         await prefs.setBool(entry.key, v);
       } else if (v is int) {
         await prefs.setInt(entry.key, v);
+      } else if (v is double) {
+        await prefs.setDouble(entry.key, v);
       } else if (v is String) {
         await prefs.setString(entry.key, v);
       } else if (v is List) {

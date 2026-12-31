@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../data/models/question.dart';
 import '../../../../data/models/reel.dart';
+import '../../../../data/services/speech_service.dart';
 import '../../../../data/services/tts_service.dart';
 import '../../../../shared/widgets/ad_widgets.dart';
 import '../../../../shared/widgets/gradient_button.dart';
@@ -34,6 +35,8 @@ class _QuestionReelState extends State<QuestionReel> {
   int? _selectedIndex;
   bool _submitted = false;
   bool _correct = false;
+  bool _listening = false;
+  String _heard = '';
 
   // dragDrop
   final List<String> _placed = [];
@@ -65,8 +68,48 @@ class _QuestionReelState extends State<QuestionReel> {
 
   @override
   void dispose() {
+    if (_listening) SpeechService.instance.stop();
     _textController.dispose();
     super.dispose();
+  }
+
+  /// 🎤 Speak & check: dictate the answer, auto-checked on final result.
+  Future<void> _toggleSpeak() async {
+    if (_submitted) return;
+    if (_listening) {
+      setState(() => _listening = false);
+      await SpeechService.instance.stop();
+      return;
+    }
+    final available = await SpeechService.instance.init();
+    if (!mounted) return;
+    if (!available) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text('Speech recognition not available on this device')),
+      );
+      return;
+    }
+    setState(() {
+      _listening = true;
+      _heard = '';
+    });
+    await SpeechService.instance.listen(
+      onResult: (words, isFinal) {
+        if (!mounted) return;
+        setState(() => _heard = words);
+        if (isFinal) {
+          setState(() => _listening = false);
+          if (words.trim().isNotEmpty) {
+            _textController.text = words;
+            _submitText();
+          }
+        }
+      },
+      onError: (_) {
+        if (mounted) setState(() => _listening = false);
+      },
+    );
   }
 
   void _finish(bool correct) {
@@ -275,8 +318,35 @@ class _QuestionReelState extends State<QuestionReel> {
         ),
         const SizedBox(height: 12),
         if (!_submitted)
-          GradientButton(
-              label: 'Check answer', icon: Icons.check, onPressed: _submitText),
+          Row(
+            children: [
+              Expanded(
+                child: GradientButton(
+                    label: 'Check answer',
+                    icon: Icons.check,
+                    onPressed: _submitText),
+              ),
+              const SizedBox(width: 10),
+              IconButton.filledTonal(
+                tooltip: _listening ? 'Stop listening' : 'Speak your answer',
+                iconSize: 26,
+                style: IconButton.styleFrom(
+                  backgroundColor: _listening
+                      ? AppColors.danger
+                      : AppColors.violet.withValues(alpha: 0.25),
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(52, 52),
+                ),
+                icon: Icon(_listening ? Icons.stop_rounded : Icons.mic_rounded),
+                onPressed: _toggleSpeak,
+              ),
+            ],
+          ),
+        if (_listening || _heard.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(_listening ? '🎤 Listening… $_heard' : '🎤 Heard: $_heard',
+              style: theme.textTheme.bodyMedium),
+        ],
         if (_submitted && !_correct)
           Padding(
             padding: const EdgeInsets.only(top: 10),
@@ -486,7 +556,7 @@ class _FeedbackCard extends StatelessWidget {
           Row(children: [
             Icon(correct ? Icons.check_circle : Icons.info, color: color, size: 18),
             const SizedBox(width: 8),
-            Text(correct ? 'Correct! Super da 🎉' : 'Not quite — parthu vaai',
+            Text(correct ? 'Correct! சூப்பர் டா 🎉' : 'Not quite — பார்த்து வா',
                 style: TextStyle(color: color, fontWeight: FontWeight.w700)),
           ]),
           if (explanation.isNotEmpty) ...[

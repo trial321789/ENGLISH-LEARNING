@@ -19,6 +19,7 @@ import 'widgets/action_rail.dart';
 import 'widgets/feed_top_bar.dart';
 import 'widgets/fun_background.dart';
 import 'widgets/ham_menu.dart';
+import 'widgets/one_card_snap_physics.dart';
 import 'widgets/reel_page.dart';
 
 /// Home: a continuous vertical SCROLL feed (replaces doom-scroll).
@@ -31,12 +32,16 @@ class ReelFeedScreen extends StatefulWidget {
     required this.progressService,
     this.dayNumber = 1,
     this.weekNumber = 1,
+    this.testOut = false,
   });
 
   final ContentRepository contentRepository;
   final ProgressService progressService;
   final int dayNumber;
   final int weekNumber;
+
+  /// Placement test-out: Set 1 only, to skip ahead.
+  final bool testOut;
 
   @override
   State<ReelFeedScreen> createState() => _ReelFeedScreenState();
@@ -49,6 +54,7 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
   bool _tamilHints = true;
   int _day = 1;
   int _weekNo = 1;
+  bool _testOut = false;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
@@ -56,6 +62,7 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
     super.initState();
     _day = widget.dayNumber;
     _weekNo = widget.weekNumber;
+    _testOut = widget.testOut;
     _loadContent();
     WordNotificationService.instance.pendingWord.addListener(_onPendingWord);
     // Word-pack update: show What's New once per bundled version,
@@ -125,6 +132,7 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
         week: week,
         progressService: widget.progressService,
         dayNumber: day,
+        testOut: _testOut,
       );
     });
     old?.dispose();
@@ -133,8 +141,9 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
     }
   }
 
-  void _openDayFromMenu(int weekNo, int day) {
+  void _openDayFromMenu(int weekNo, int day, {bool testOut = false}) {
     Navigator.of(context).pop(); // close drawer
+    _testOut = testOut;
     _loadWeekDay(weekNo, day);
   }
 
@@ -245,6 +254,9 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
                 },
                 child: ListView.builder(
                 controller: _scrollController,
+                physics: OneCardSnapPhysics(
+                    itemExtent: cardHeight + 16,
+                    parent: const BouncingScrollPhysics()),
                 itemExtent: cardHeight + 16,
                 padding: const EdgeInsets.fromLTRB(0, 92, 0, 96),
                 itemCount: controller.reels.length,

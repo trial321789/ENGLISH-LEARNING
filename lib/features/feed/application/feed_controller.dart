@@ -13,8 +13,20 @@ class FeedController extends ChangeNotifier {
     required this.progressService,
     this.premium = false,
     this.dayNumber = 1,
+    this.testOut = false,
   }) {
-    _reels.addAll(day.reels);
+    if (testOut) {
+      // Placement test-out: hook + free Set 1 + result only.
+      for (final r in day.reels) {
+        if (r.type == ReelType.hook ||
+            (r.isQuestion && r.testSet == 1) ||
+            r.type == ReelType.result) {
+          _reels.add(r);
+        }
+      }
+    } else {
+      _reels.addAll(day.reels);
+    }
   }
 
   final Week week;
@@ -24,6 +36,9 @@ class FeedController extends ChangeNotifier {
   /// Which day's deck is loaded (1-based). Do NOT default to first day
   /// blindly when a specific day is requested.
   final int dayNumber;
+
+  /// Test-out mode: only the free Set 1 decides unlocks.
+  final bool testOut;
 
   final List<Reel> _reels = <Reel>[];
   final Map<String, bool> _answers = <String, bool>{};
@@ -112,6 +127,12 @@ class FeedController extends ChangeNotifier {
   void submitAnswer(Reel reel, {required bool correct}) {
     if (isAnswered(reel.id)) return;
     _answers[reel.id] = correct;
+    // Mistake notebook: wrong → saved for revision; right → cleared.
+    if (correct) {
+      progressService.clearWrong(reel.id);
+    } else {
+      progressService.recordWrong(reel.id);
+    }
     if (correct) {
       _sessionXp += reel.xp;
       progressService.addXp(reel.xp);
