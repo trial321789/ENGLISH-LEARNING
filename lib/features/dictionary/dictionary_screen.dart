@@ -5,13 +5,18 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/dictionary_words.dart';
 import '../../data/models/word_pack.dart';
+import '../../data/services/tts_service.dart';
 import '../../data/services/word_pack_service.dart';
 import '../../shared/widgets/gradient_button.dart';
 
 /// 📖 Word dictionary + 🎲 Guess-the-word game.
 /// Guess: Tamil meaning/brief shown — tap the correct English word.
 class DictionaryScreen extends StatefulWidget {
-  const DictionaryScreen({super.key});
+  const DictionaryScreen({super.key, this.initialWord});
+
+  /// When opened from a notification tap, pre-search this word and
+  /// auto-open its detail sheet.
+  final String? initialWord;
 
   @override
   State<DictionaryScreen> createState() => _DictionaryScreenState();
@@ -20,6 +25,37 @@ class DictionaryScreen extends StatefulWidget {
 class _DictionaryScreenState extends State<DictionaryScreen> {
   final TextEditingController _search = TextEditingController();
   String _query = '';
+  bool _autoOpened = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final initial = widget.initialWord;
+    if (initial != null && initial.isNotEmpty) {
+      _search.text = initial;
+      _query = initial;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _autoOpen(initial));
+    }
+  }
+
+  void _autoOpen(String word) {
+    if (_autoOpened || !mounted) return;
+    _autoOpened = true;
+    final svc = WordPackService.instance;
+    if (svc.isLoaded) {
+      final entry = svc.findByWord(word);
+      if (entry != null) {
+        _openEntryDetail(entry);
+        return;
+      }
+    }
+    for (final w in dictionaryWords) {
+      if (w.word.toLowerCase() == word.trim().toLowerCase()) {
+        _openDetail(w);
+        return;
+      }
+    }
+  }
   int _guessIndex = 0;
   String? _picked;
 
@@ -109,9 +145,16 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title,
-                style: const TextStyle(
-                    fontSize: 32, fontWeight: FontWeight.w800)),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(title,
+                      style: const TextStyle(
+                          fontSize: 32, fontWeight: FontWeight.w800)),
+                ),
+                SpeakButton(text: title, size: 28),
+              ],
+            ),
             const SizedBox(height: 6),
             Text('🇹🇦 ${tamil}',
                 style: const TextStyle(
@@ -156,7 +199,12 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.border),
               ),
-              child: Text('“${example}”'),
+              child: Row(
+                children: [
+                  Expanded(child: Text('“${example}”')),
+                  SpeakButton(text: example),
+                ],
+              ),
             ),
           ],
         ),

@@ -13,7 +13,15 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.8.0 - 4,380-word pack + in-app updates)
+## Current status (v0.9.0 - remote packs + polish + release prep)
+
+- **Remote word-pack updates:** app fetches the newest pack JSON from this repo at open / Settings check (cached on device, bundled fallback). Quarterly bunches = push `words_pack.json` only — users update in-app, no new APK. (App/feature updates themselves ship whenever you release.)
+- **Bonus content:** every day now 40 cards — bonus examples grown 3 → **9** (two ad-unlocked cards sharing one reward).
+- **Quick polish:** custom app icon; notification tap opens that word’s dictionary detail; tour auto-plays once on first launch; test notification uses pack words.
+- **TTS 🔊:** speaker buttons on examples, question prompts and dictionary words/examples (`flutter_tts`).
+- **Release prep:** upload-keystore signing via gitignored `android/key.properties` (debug fallback), signed AAB builds, `docs/PLAY_STORE.md` (privacy draft + checklist).
+
+## Previous (v0.8.0 - 4,380-word pack + in-app updates)
 
 - **Word pack v1.2** (`assets/content/words_pack.json`, bundled inside the app, not shown as a dump): **4,380 entries = 12 words/day × 365 days**, each with word + Tamil + 1 synonym + 1 antonym + brief + example. Built from 333 curated seeds × derived forms (verb/adjective/noun forms + usage phrases).
 - Shown **by usage, randomly**: word notifications (per-slot), Dictionary “Today’s 12”, Guess-the-word, and pack search.

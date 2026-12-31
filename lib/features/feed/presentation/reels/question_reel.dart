@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../data/models/question.dart';
 import '../../../../data/models/reel.dart';
+import '../../../../data/services/tts_service.dart';
 import '../../../../shared/widgets/ad_widgets.dart';
 import '../../../../shared/widgets/gradient_button.dart';
 import '../../application/feed_controller.dart';
@@ -162,7 +163,15 @@ class _QuestionReelState extends State<QuestionReel> {
         Text('Set ${widget.reel.testSet} · +${widget.reel.xp} XP',
             style: theme.textTheme.bodyMedium),
         const SizedBox(height: 10),
-        Text(q.prompt, style: theme.textTheme.headlineMedium),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Text(q.prompt, style: theme.textTheme.headlineMedium),
+            ),
+            SpeakButton(text: q.prompt.replaceAll('___', 'blank')),
+          ],
+        ),
         const SizedBox(height: 14),
         Expanded(
           child: SingleChildScrollView(

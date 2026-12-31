@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../data/models/reel.dart';
+import '../../../../data/services/tts_service.dart';
 import '../../../../shared/widgets/swipe_hint.dart';
 
 class ExampleReel extends StatelessWidget {
@@ -39,14 +40,22 @@ class ExampleReel extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppColors.border),
               ),
-              child: Column(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(example.en, style: theme.textTheme.bodyLarge),
-                  if (tamilHints && example.ta.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-                    Text(example.ta, style: theme.textTheme.bodyMedium),
-                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(example.en, style: theme.textTheme.bodyLarge),
+                        if (tamilHints && example.ta.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(example.ta, style: theme.textTheme.bodyMedium),
+                        ],
+                      ],
+                    ),
+                  ),
+                  SpeakButton(text: example.en),
                 ],
               ),
             );

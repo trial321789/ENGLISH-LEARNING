@@ -24,8 +24,8 @@ Future<bool> showWhatsNewDialog(BuildContext context) async {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'v${pack.appliedVersion} → v${pack.bundledVersion}  ·  '
-                '${pack.entryCount} words inside',
+                'v${pack.appliedVersion} → v${pack.newestVersion}  ·  '
+                '${pack.newestEntryCount} words inside',
                 style: const TextStyle(
                     color: AppColors.accent, fontWeight: FontWeight.w700),
               ),

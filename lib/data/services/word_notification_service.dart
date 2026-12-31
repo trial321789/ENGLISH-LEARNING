@@ -20,6 +20,10 @@ class WordNotificationService {
       FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
+  /// Word tapped in a notification (payload). The feed screen listens
+  /// and opens that word's dictionary detail.
+  final ValueNotifier<String?> pendingWord = ValueNotifier<String?>(null);
+
   static const String _channelId = 'english_word_of_day';
   static const String _channelName = 'Word of the Day';
 
@@ -35,11 +39,20 @@ class WordNotificationService {
       await _plugin.initialize(
         settings: const InitializationSettings(android: android, iOS: ios),
         onDidReceiveNotificationResponse: (response) {
-          if (kDebugMode) {
-            debugPrint('Word notification tapped: ${response.payload}');
+          final payload = response.payload;
+          if (payload != null && payload.isNotEmpty) {
+            pendingWord.value = payload;
           }
         },
       );
+      // App was cold-launched by tapping a notification.
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      final payload = launch?.notificationResponse?.payload;
+      if (launch?.didNotificationLaunchApp == true &&
+          payload != null &&
+          payload.isNotEmpty) {
+        pendingWord.value = payload;
+      }
       _ready = true;
     } catch (e) {
       if (kDebugMode) debugPrint('Notifications init failed: $e');
@@ -139,18 +152,34 @@ class WordNotificationService {
   }
 
   /// Immediate sample notification (Settings → "Send test").
+  /// Uses today's first pack word when available.
   Future<void> showTest() async {
     if (!_ready) await init();
     if (!_ready) return;
-    final word = dictionaryWords.first;
+    final packSvc = WordPackService.instance;
+    if (!packSvc.isLoaded) await packSvc.load();
+    final entry = packSvc.isLoaded
+        ? packSvc.entryForSlot(DateTime.now(), 0)
+        : null;
     try {
-      await _plugin.show(
-        id: 42,
-        title: '📚 ${word.word} — word of the day',
-        body: _bodyFor(word),
-        notificationDetails: _details(),
-        payload: word.word,
-      );
+      if (entry != null) {
+        await _plugin.show(
+          id: 42,
+          title: '📚 ${entry.word} — word of the day',
+          body: _bodyForEntry(entry),
+          notificationDetails: _details(),
+          payload: entry.word,
+        );
+      } else {
+        final word = dictionaryWords.first;
+        await _plugin.show(
+          id: 42,
+          title: '📚 ${word.word} — word of the day',
+          body: _bodyFor(word),
+          notificationDetails: _details(),
+          payload: word.word,
+        );
+      }
     } catch (e) {
       if (kDebugMode) debugPrint('Test notification failed: $e');
     }

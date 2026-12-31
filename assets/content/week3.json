@@ -78,7 +78,7 @@
         {
           "id": "w3d13-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w3d13",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -94,6 +94,41 @@
             {
               "en": "They shouldn't be afraid.",
               "ta": "Avanga bayappadakoodaadhu."
+            },
+            {
+              "en": "We shouldn't be late for the call.",
+              "ta": "நாங்க call-க்கு late ஆகக்கூடாது."
+            },
+            {
+              "en": "He should be ready by seven.",
+              "ta": "அவன் seven-க்குள்ள ready-ஆ இருக்கணும்."
+            },
+            {
+              "en": "She should be quiet now.",
+              "ta": "அவள் இப்ப அமைதியா இருக்கணும்."
+            }
+          ]
+        },
+        {
+          "id": "w3d13-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — part 2 (9)",
+          "locked": true,
+          "rewardKey": "bonus:w3d13",
+          "testSet": 1,
+          "body": "More locked bonus examples — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "They should be at home now.",
+              "ta": "அவங்க இப்ப வீட்ல இருக்கணும்."
+            },
+            {
+              "en": "I should be careful. We should be ready by 7.",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They kooda SHOULD BE ('irukkanum'), illa-na SHOULDN'T BE ('irukkakoodaadhu'). Tele call phrases: 'Can you hear me?', 'Who is this?', 'Am I audible?' — clear-a kekkudha nu check panna idhellaam dhaan use!"
+            },
+            {
+              "en": "You shouldn't be late. They should be at home.",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They kooda SHOULD BE ('irukkanum'), illa-na SHOULDN'T BE ('irukkakoodaadhu'). Tele call phrases: 'Can you hear me?', 'Who is this?', 'Am I audible?' — clear-a kekkudha nu check panna idhellaam dhaan use!"
             }
           ]
         },
@@ -907,7 +942,7 @@
         {
           "id": "w3d14-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w3d14",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -923,6 +958,41 @@
             {
               "en": "Why is he laughing?",
               "ta": "Avan yen sirichuttu irukkaan?"
+            },
+            {
+              "en": "We are learning because of our teacher.",
+              "ta": "நாங்க எங்க teacher காரணமா கத்துக்கிட்டு இருக்கோம்."
+            },
+            {
+              "en": "What am I eating? Where are we going?",
+              "ta": "Paaru, easy dhaan 😎 Continuous kelvi-na: 'What am I eating?' (am), 'Where are we going?' (are). EVEN = 'kooda' — 'Even I can win' = naan kooda velluven. BECAUSE OF = 'kaaranamaaga' (+ noun): 'because of the rain'."
+            },
+            {
+              "en": "Why are you crying? Even I can win.",
+              "ta": "Paaru, easy dhaan 😎 Continuous kelvi-na: 'What am I eating?' (am), 'Where are we going?' (are). EVEN = 'kooda' — 'Even I can win' = naan kooda velluven. BECAUSE OF = 'kaaranamaaga' (+ noun): 'because of the rain'."
+            }
+          ]
+        },
+        {
+          "id": "w3d14-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w3d14",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "What is he cooking? Where is she going?",
+              "ta": "He/She/It na IS: 'What is he cooking?', 'Where is she going?' EVEN THOUGH = 'irundhaalum' (tired irundhaalum vandha). BECAUSE OF all/the rain — kaaranam solla idha podu."
+            },
+            {
+              "en": "Why is he laughing? She came even though tired.",
+              "ta": "He/She/It na IS: 'What is he cooking?', 'Where is she going?' EVEN THOUGH = 'irundhaalum' (tired irundhaalum vandha). BECAUSE OF all/the rain — kaaranam solla idha podu."
+            },
+            {
+              "en": "I should be careful with my words.",
+              "ta": "Naan en vaarthaigalil kavanamaa irukkanum."
             }
           ]
         },
@@ -1730,7 +1800,7 @@
         {
           "id": "w3d15-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w3d15",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -1746,6 +1816,41 @@
             {
               "en": "She ain't coming today.",
               "ta": "Aval innaikku varala."
+            },
+            {
+              "en": "It is windy today.",
+              "ta": "இன்னைக்கு காத்து அடிக்குது."
+            },
+            {
+              "en": "We are ready. You are listening carefully.",
+              "ta": "Paaru, easy dhaan 😎 Presentation opener: 'Good morning everyone, I am ___'. I am (naaan), We are/You are (neenga/naanga), They are. AIN'T = slang-la 'illa/not': 'I ain't going there again' — friends kooda pesalam, official exam-la avoid pannunga!"
+            },
+            {
+              "en": "It is sunny today. It is raining now. He ain't telling the truth.",
+              "ta": "She/He na IS: 'She is presenting her idea.' Weather eppovum IT IS: 'It is sunny/raining/cloudy/windy'. 'Now' irundha ING: 'It is raining now'. AIN'T He/She koodayum slang dhaan."
+            }
+          ]
+        },
+        {
+          "id": "w3d15-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w3d15",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "What am I eating for lunch?",
+              "ta": "Naan lunch-ku enna saapdittu irukken?"
+            },
+            {
+              "en": "Where are we going today?",
+              "ta": "Naanga innaikku enga poyttu irukkom?"
+            },
+            {
+              "en": "Why are you crying?",
+              "ta": "Nee yen azhudhu irukka?"
             }
           ]
         },
@@ -2545,7 +2650,7 @@
         {
           "id": "w3d16-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w3d16",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -2561,6 +2666,41 @@
             {
               "en": "They had finished before sunset.",
               "ta": "Sooriyan maraiharadhukku munnaadiye avanga mudichuttaanga."
+            },
+            {
+              "en": "He has broken his mobile.",
+              "ta": "அவன் தன் mobile-அ உடைச்சுட்டான்."
+            },
+            {
+              "en": "I have just eaten. We have already finished.",
+              "ta": "Paaru, easy dhaan 😎 I/We/You/They → HAVE + V3: 'I have just eaten' = ippodhaan saaptten. JUST = ippodhaan, ALREADY = erkanave, NEVER = orupodhum illa, SINCE = '-la irundhu'. V3 na eat→eaten, finish→finished."
+            },
+            {
+              "en": "He has just arrived. She has never flown.",
+              "ta": "He/She/It → HAS + V3: 'He has broken his mobile.' HAD = innoru past-kku munnadiyaana past: 'She had already left'. Have/has/had + V3 — moodum perfect dhaan!"
+            }
+          ]
+        },
+        {
+          "id": "w3d16-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w3d16",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "I had left before you came.",
+              "ta": "He/She/It → HAS + V3: 'He has broken his mobile.' HAD = innoru past-kku munnadiyaana past: 'She had already left'. Have/has/had + V3 — moodum perfect dhaan!"
+            },
+            {
+              "en": "I am giving a presentation today.",
+              "ta": "Naan innaikku oru presentation kodukiren."
+            },
+            {
+              "en": "We are ready for the presentation.",
+              "ta": "Naanga presentation-ku ready."
             }
           ]
         },
@@ -3362,7 +3502,7 @@
         {
           "id": "w3d17-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w3d17",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -3378,6 +3518,41 @@
             {
               "en": "We shouldn't have been late.",
               "ta": "Naanga late aayirukkakoodaadhu."
+            },
+            {
+              "en": "They play daily.",
+              "ta": "அவங்க தினமும் விளையாடுவாங்க."
+            },
+            {
+              "en": "He should have taken the bus. She shouldn't have spoken loudly.",
+              "ta": "He/She/It vandhaalum SHOULD HAVE dhaan — maathram illa. Mixed practice: perfect (have finished), continuous (is cooking), simple (play daily), has to — subject-a paar, tense-a sollu!"
+            },
+            {
+              "en": "I have just eaten lunch.",
+              "ta": "Naan ippodhaan lunch saapttten."
+            }
+          ]
+        },
+        {
+          "id": "w3d17-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w3d17",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "We have already finished.",
+              "ta": "Naanga erkanave mudichuttom."
+            },
+            {
+              "en": "You have never seen snow.",
+              "ta": "Nee orupodhum snow paarthadhilla."
+            },
+            {
+              "en": "They have visited Chennai twice.",
+              "ta": "Avanga rendu thadava Chennai paarthuttaanga."
             }
           ]
         },
@@ -4177,7 +4352,7 @@
         {
           "id": "w3d18-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w3d18",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -4193,6 +4368,41 @@
             {
               "en": "They could sing yesterday.",
               "ta": "Nethu avangalaala paada mudinjadhu."
+            },
+            {
+              "en": "You shouldn't be rude.",
+              "ta": "நீ rude-ஆ இருக்கக்கூடாது."
+            },
+            {
+              "en": "I am learning now. They play daily.",
+              "ta": "Paaru, easy dhaan 😎 Clue words-a paar: 'now' = continuous (am learning), 'daily' = simple (play), V3 edhir-la = perfect (have finished / had eaten), 'should' = advice. Clue kandupudicha, tense automatic!"
+            },
+            {
+              "en": "We have finished. I had eaten before.",
+              "ta": "Paaru, easy dhaan 😎 Clue words-a paar: 'now' = continuous (am learning), 'daily' = simple (play), V3 edhir-la = perfect (have finished / had eaten), 'should' = advice. Clue kandupudicha, tense automatic!"
+            }
+          ]
+        },
+        {
+          "id": "w3d18-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w3d18",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "She has finished. He plays well.",
+              "ta": "He/She/It side: plays = simple, is reading = continuous, has finished = perfect, should be = irukkanum. Week 3 full revise — tele call, presentation, weather, perfect ellame inga dhaan. Super da!"
+            },
+            {
+              "en": "She is reading now. He should be careful.",
+              "ta": "He/She/It side: plays = simple, is reading = continuous, has finished = perfect, should be = irukkanum. Week 3 full revise — tele call, presentation, weather, perfect ellame inga dhaan. Super da!"
+            },
+            {
+              "en": "I should have studied yesterday.",
+              "ta": "Naan nethu padichirukkanum."
             }
           ]
         },

@@ -78,7 +78,7 @@
         {
           "id": "w5d25-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w5d25",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -94,6 +94,41 @@
             {
               "en": "We start at seven.",
               "ta": "Naanga seven-kku start pannuvom."
+            },
+            {
+              "en": "It is on Monday.",
+              "ta": "அது Monday-ல இருக்கு."
+            },
+            {
+              "en": "The book is on the desk.",
+              "ta": "Book desk மேல இருக்கு."
+            },
+            {
+              "en": "He is on the table.",
+              "ta": "அது table மேல இருக்கு."
+            }
+          ]
+        },
+        {
+          "id": "w5d25-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w5d25",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "I am in Chennai. We meet on Monday.",
+              "ta": "Paaru, easy dhaan 😎 Rule 3 words: IN = periya place/time (in Chennai, in 2010, in January), ON = day/date (on Monday), AT = exact point (at seven, at home, at noon). British words: vacation illa 'holiday', elevator illa 'lift', cookie illa 'biscuit'!"
+            },
+            {
+              "en": "They wait at the bus stop. I was born in 2010.",
+              "ta": "Paaru, easy dhaan 😎 Rule 3 words: IN = periya place/time (in Chennai, in 2010, in January), ON = day/date (on Monday), AT = exact point (at seven, at home, at noon). British words: vacation illa 'holiday', elevator illa 'lift', cookie illa 'biscuit'!"
+            },
+            {
+              "en": "She is at home. He is in Madurai.",
+              "ta": "He/She/It vandhaalum IN/ON/AT rule maaraadhu. 'She is at home', 'It is on the table', 'He is in Madurai'. British English-la 'flat' = apartment, 'queue' = line. Word maari irundhaalum grammar rule onnu dhaan."
             }
           ]
         },
@@ -891,7 +926,7 @@
         {
           "id": "w5d26-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w5d26",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -907,6 +942,41 @@
             {
               "en": "Thank you so much for your help.",
               "ta": "Un udhavikku romba nandri."
+            },
+            {
+              "en": "What is he eating now?",
+              "ta": "அவன் இப்ப என்ன சாப்பிட்டுட்டு இருக்கான்?"
+            },
+            {
+              "en": "I have to go. We are learning.",
+              "ta": "Paaru, easy dhaan 😎 I side practice: have to (kattayam), are learning (ippodhaan), have finished (mudinjidhu), have been (since five pannittu irukken), would like... Ellame nee kathukitta dhaan. Clue paar, confidence paar!"
+            },
+            {
+              "en": "They have finished. I have been waiting since five.",
+              "ta": "Paaru, easy dhaan 😎 I side practice: have to (kattayam), are learning (ippodhaan), have finished (mudinjidhu), have been (since five pannittu irukken), would like... Ellame nee kathukitta dhaan. Clue paar, confidence paar!"
+            }
+          ]
+        },
+        {
+          "id": "w5d26-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w5d26",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "He plays well. She has finished.",
+              "ta": "He/She side: plays (+s simple), has finished (perfect), used to (munnadi), would have called (panniyiruppaan), unless (illana). Full mix — oru vaati ellathayum paathudalaam."
+            },
+            {
+              "en": "I am in Chennai now.",
+              "ta": "Naan ippo Chennai-la irukken."
+            },
+            {
+              "en": "We meet on Monday.",
+              "ta": "Naanga Monday-la sandhippom."
             }
           ]
         },
@@ -1716,7 +1786,7 @@
         {
           "id": "w5d27-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w5d27",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -1732,6 +1802,41 @@
             {
               "en": "It kinda looks good.",
               "ta": "Idhu konjam nalla irukku maari irukku."
+            },
+            {
+              "en": "You gotta practice daily.",
+              "ta": "நீ தினமும் practice பண்ணணும்."
+            },
+            {
+              "en": "I wanna go home. We gotta hurry.",
+              "ta": "Paaru, easy dhaan 😎 WANNA = want to ('I wanna go'), GONNA = going to ('They're gonna win'), GOTTA = have to ('We gotta hurry'), DUNNO = don't know. Idhellaam pesum bodhu speed-aa varum. Writing/exam-la formal dhaan use pannunga, ok-va?"
+            },
+            {
+              "en": "They're gonna win. I dunno!",
+              "ta": "Paaru, easy dhaan 😎 WANNA = want to ('I wanna go'), GONNA = going to ('They're gonna win'), GOTTA = have to ('We gotta hurry'), DUNNO = don't know. Idhellaam pesum bodhu speed-aa varum. Writing/exam-la formal dhaan use pannunga, ok-va?"
+            }
+          ]
+        },
+        {
+          "id": "w5d27-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w5d27",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "She's gonna call you. He's gotta go.",
+              "ta": "She/He koodayum gonna/gotta dhaan: 'She's gonna call you'. YEAH = aama, NOPE = venaam, AWESOME = sema super, WHAT'S UP = enna nadakkudhu. Slang theriyum na English natural-aa pesalam!"
+            },
+            {
+              "en": "That's awesome! Nope, I can't come.",
+              "ta": "She/He koodayum gonna/gotta dhaan: 'She's gonna call you'. YEAH = aama, NOPE = venaam, AWESOME = sema super, WHAT'S UP = enna nadakkudhu. Slang theriyum na English natural-aa pesalam!"
+            },
+            {
+              "en": "I have to go home now.",
+              "ta": "Naan ippo veetukku poganum."
             }
           ]
         },
@@ -2521,7 +2626,7 @@
         {
           "id": "w5d28-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w5d28",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -2537,6 +2642,41 @@
             {
               "en": "My class starts at eight.",
               "ta": "En class eight-kku start aagum."
+            },
+            {
+              "en": "January is the first month.",
+              "ta": "January முதல் மாசம்."
+            },
+            {
+              "en": "Today is Monday. Twenty-five students came today.",
+              "ta": "Paaru, easy dhaan 😎 Days: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Numbers: twenty-five (25), one hundred (100), twenty-three (23). 'Today is Monday', 'at eight' — date/time pesumbodhu idhellaam daily use. Vaaya vittu bayapadaama sollu!"
+            },
+            {
+              "en": "January is the first month. May is the fifth month.",
+              "ta": "Months order: January first, May fifth, December last (12th). 'Friday comes before Saturday' — order theriyanum. Alphabet A-Z unakku theriyum la? Words spelling-um dhana mukkiyam!"
+            }
+          ]
+        },
+        {
+          "id": "w5d28-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w5d28",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "I wanna go home.",
+              "ta": "Enakku veetukku poganum nu aasai."
+            },
+            {
+              "en": "We gotta hurry.",
+              "ta": "Naanga avasarappadanum."
+            },
+            {
+              "en": "They're gonna win the match.",
+              "ta": "Avanga match-la vella poraanga."
             }
           ]
         },
@@ -3332,7 +3472,7 @@
         {
           "id": "w5d29-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w5d29",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -3348,6 +3488,41 @@
             {
               "en": "No problem at all, bro!",
               "ta": "Oru prachanaiyum illa, bro!"
+            },
+            {
+              "en": "They used to travel by train.",
+              "ta": "அவங்க முன்னாடி train-ல பயணம் பண்ணுவாங்க."
+            },
+            {
+              "en": "He was made of steel.",
+              "ta": "இது steel-ஆல செய்யப்பட்டது (அவன்/அது)."
+            },
+            {
+              "en": "I am in Chennai. We gotta hurry!",
+              "ta": "Paaru, easy dhaan 😎 I side big mix: in Chennai (preposition), gotta hurry (slang), Friday (day), would like (polite), really appreciate (thanks), No problem (response). Ellame nee kathukitta words dhaan — oru oru clue paar."
+            }
+          ]
+        },
+        {
+          "id": "w5d29-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w5d29",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "I would like some coffee. Today is Friday.",
+              "ta": "Paaru, easy dhaan 😎 I side big mix: in Chennai (preposition), gotta hurry (slang), Friday (day), would like (polite), really appreciate (thanks), No problem (response). Ellame nee kathukitta words dhaan — oru oru clue paar."
+            },
+            {
+              "en": "Today is Monday.",
+              "ta": "Innaikku Monday."
+            },
+            {
+              "en": "My birthday is in January.",
+              "ta": "En pirandhanaal January-la."
             }
           ]
         },
@@ -4153,7 +4328,7 @@
         {
           "id": "w5d30-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w5d30",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -4169,6 +4344,41 @@
             {
               "en": "What's up? We did it, bro!",
               "ta": "Enna nadakkudhu? Naanga seijuttom, bro!"
+            },
+            {
+              "en": "It is made of hard work and practice.",
+              "ta": "இது hard work + practice-ஆல செய்யப்பட்டது."
+            },
+            {
+              "en": "He used to be afraid of English. Now he's gonna speak!",
+              "ta": "Story mudivu: 'He used to be afraid' (munnadi bayam) → ippo 'She's gonna speak confidently'. Fear maariyaachu, confidence vandhuduchu. 30 days kashtam worth dhaan la? 🎉"
+            },
+            {
+              "en": "I am in Chennai now.",
+              "ta": "Naan ippo Chennai-la irukken."
+            }
+          ]
+        },
+        {
+          "id": "w5d30-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w5d30",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "We gotta hurry, bro!",
+              "ta": "Naanga avasarappadanum, bro!"
+            },
+            {
+              "en": "Today is Friday.",
+              "ta": "Innaikku Friday."
+            },
+            {
+              "en": "I would like some coffee, please.",
+              "ta": "Enakku konjam coffee venum, please."
             }
           ]
         },

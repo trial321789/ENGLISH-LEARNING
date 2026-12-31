@@ -78,7 +78,7 @@
         {
           "id": "w2d7-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w2d7",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -94,6 +94,41 @@
             {
               "en": "He waits till morning.",
               "ta": "Avan kaalai varaikkum wait panraan."
+            },
+            {
+              "en": "When they finish, we start.",
+              "ta": "அவங்க முடிக்கும்போது, நாங்க start பண்ணுவோம்."
+            },
+            {
+              "en": "I study until ten at night.",
+              "ta": "நான் night 10 மணி வரைக்கும் படிப்பேன்."
+            },
+            {
+              "en": "She waits till the bus comes.",
+              "ta": "Bus வருற வரைக்கும் அவள் wait பண்றா."
+            }
+          ]
+        },
+        {
+          "id": "w2d7-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — part 2 (9)",
+          "locked": true,
+          "rewardKey": "bonus:w2d7",
+          "testSet": 1,
+          "body": "More locked bonus examples — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "When you win, they will celebrate.",
+              "ta": "நீ win பண்ணும்போது, அவங்க celebrate பண்ணுவாங்க."
+            },
+            {
+              "en": "We still remember that match.",
+              "ta": "நாங்க இன்னும் அந்த match-அ ஞாபகம் வச்சிருக்கோம்."
+            },
+            {
+              "en": "When I come, we start.",
+              "ta": "Paaru, easy dhaan 😎 WHEN = 'eppo na' (When I come…). STILL = 'innum' (I still study). TILL/UNTIL = 'varaikkum' (till the rain stops / until 10). Moonum unga daily pesura time words dhaan. Tongue twister: 'Betty bought a bit of butter…' 3 times sollu, vaai pazhagum!"
             }
           ]
         },
@@ -907,7 +942,7 @@
         {
           "id": "w2d8-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w2d8",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -923,6 +958,41 @@
             {
               "en": "They can't be late today.",
               "ta": "Avangalaala innaikku late aaga mudiyaadhu."
+            },
+            {
+              "en": "They can't be at the station now.",
+              "ta": "அவங்களால இப்ப station-ல இருக்க முடியாது."
+            },
+            {
+              "en": "She can be a kind teacher.",
+              "ta": "அவளால் ஒரு அன்பான teacher-ஆ இருக்க முடியும்."
+            },
+            {
+              "en": "What do I eat? Where do we go?",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They na question-la DO varum: 'What do I eat?' 'Where do we go?' CAN BE na 'irukka mudiyum' — I can be a good leader. Simple rule, daily use!"
+            }
+          ]
+        },
+        {
+          "id": "w2d8-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w2d8",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "When do we leave? I can be a leader.",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They na question-la DO varum: 'What do I eat?' 'Where do we go?' CAN BE na 'irukka mudiyum' — I can be a good leader. Simple rule, daily use!"
+            },
+            {
+              "en": "What does he eat? Why does she cry?",
+              "ta": "He/She/It vandha DOES: 'What does he eat?', 'Why does she cry?' CAN'T BE = 'irukka mudiyaadhu' (It can't be true). DO → I side, DOES → He/She/It side. Avlodhaan!"
+            },
+            {
+              "en": "Where does she stay? It can't be true.",
+              "ta": "He/She/It vandha DOES: 'What does he eat?', 'Why does she cry?' CAN'T BE = 'irukka mudiyaadhu' (It can't be true). DO → I side, DOES → He/She/It side. Avlodhaan!"
             }
           ]
         },
@@ -1730,7 +1800,7 @@
         {
           "id": "w2d9-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w2d9",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -1746,6 +1816,41 @@
             {
               "en": "She has a new bag.",
               "ta": "Avalkita pudhu bag irukku."
+            },
+            {
+              "en": "We have enough time.",
+              "ta": "எங்ககிட்ட போதுமான time இருக்கு."
+            },
+            {
+              "en": "I have a pen. We don't have money.",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They kooda HAVE: 'I have…' Irukku-na HAVE, illa-na DON'T HAVE: 'We don't have enough money.' Easy letter game dhaan."
+            },
+            {
+              "en": "You have a phone. They have time.",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They kooda HAVE: 'I have…' Irukku-na HAVE, illa-na DON'T HAVE: 'We don't have enough money.' Easy letter game dhaan."
+            }
+          ]
+        },
+        {
+          "id": "w2d9-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w2d9",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "He has a ticket. She doesn't have a phone.",
+              "ta": "He/She/It kooda HAS, illana DOESN'T HAVE: 'She doesn't have a phone now.' AS na role: 'works as a driver' = driver-aa velai. HAS TO-kum idhukkum confuse aagadha — idhu 'irukku' story."
+            },
+            {
+              "en": "It has a problem. He works as a driver.",
+              "ta": "He/She/It kooda HAS, illana DOESN'T HAVE: 'She doesn't have a phone now.' AS na role: 'works as a driver' = driver-aa velai. HAS TO-kum idhukkum confuse aagadha — idhu 'irukku' story."
+            },
+            {
+              "en": "What do I eat for lunch?",
+              "ta": "Naan lunch-ku enna saapiduven?"
             }
           ]
         },
@@ -2547,7 +2652,7 @@
         {
           "id": "w2d10-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w2d10",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -2563,6 +2668,41 @@
             {
               "en": "They are watching a movie.",
               "ta": "Avanga oru movie paarthuttu irukaanga."
+            },
+            {
+              "en": "She is cooking rice.",
+              "ta": "அவள் சாதம் சமைச்சிட்டு இருக்கா."
+            },
+            {
+              "en": "I am eating now. We are playing.",
+              "ta": "Paaru, easy dhaan 😎 I kooda AM + ing: 'I am eating'. We/You/They kooda ARE + ing: 'We are playing'. 'Ippo' nu theriya 'now' serthukko. Daily routine (play) vs ippo nadakkudhu (are playing) — difference purinjidhu la?"
+            },
+            {
+              "en": "You are studying. They are coming.",
+              "ta": "Paaru, easy dhaan 😎 I kooda AM + ing: 'I am eating'. We/You/They kooda ARE + ing: 'We are playing'. 'Ippo' nu theriya 'now' serthukko. Daily routine (play) vs ippo nadakkudhu (are playing) — difference purinjidhu la?"
+            }
+          ]
+        },
+        {
+          "id": "w2d10-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w2d10",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "He is cooking. She is reading.",
+              "ta": "He/She/It kooda IS + ing: 'She is reading a book.' Am/is/are — I am, He is, They are. Ing potta podhum, continuous ready!"
+            },
+            {
+              "en": "It is raining.",
+              "ta": "He/She/It kooda IS + ing: 'She is reading a book.' Am/is/are — I am, He is, They are. Ing potta podhum, continuous ready!"
+            },
+            {
+              "en": "I have a valid ID.",
+              "ta": "Enkita valid ID irukku."
             }
           ]
         },
@@ -3360,7 +3500,7 @@
         {
           "id": "w2d11-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w2d11",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -3376,6 +3516,41 @@
             {
               "en": "She plays chess well.",
               "ta": "Aval nalla chess vilayaaduva."
+            },
+            {
+              "en": "I am reading a book now.",
+              "ta": "நான் இப்ப ஒரு book படிச்சிட்டு இருக்கேன்."
+            },
+            {
+              "en": "I shouldn't be late. They play daily.",
+              "ta": "Paaru, easy dhaan 😎 I side mixed practice: 'shouldn't' = koodaadhu, 'play daily' = simple tense, 'are learning' = ippo nadakkudhu, 'have to' = kattayam. Hint: 'now' irundha continuous, 'daily' irundha simple."
+            },
+            {
+              "en": "We are learning. I have to go now.",
+              "ta": "Paaru, easy dhaan 😎 I side mixed practice: 'shouldn't' = koodaadhu, 'play daily' = simple tense, 'are learning' = ippo nadakkudhu, 'have to' = kattayam. Hint: 'now' irundha continuous, 'daily' irundha simple."
+            }
+          ]
+        },
+        {
+          "id": "w2d11-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w2d11",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "She plays chess. He is playing now.",
+              "ta": "He/She/It side: verb+s (plays), is+Ving (is playing), has to, doesn't have. SHOULDN'T subject maaraadhu: 'She shouldn't watch TV'. Ellathayum subject vechu sort pannidu, marks dhaan!"
+            },
+            {
+              "en": "She has to study. He doesn't have time.",
+              "ta": "He/She/It side: verb+s (plays), is+Ving (is playing), has to, doesn't have. SHOULDN'T subject maaraadhu: 'She shouldn't watch TV'. Ellathayum subject vechu sort pannidu, marks dhaan!"
+            },
+            {
+              "en": "I am eating lunch now.",
+              "ta": "Naan ippo lunch saapidaren."
             }
           ]
         },
@@ -4175,7 +4350,7 @@
         {
           "id": "w2d12-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w2d12",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -4191,6 +4366,41 @@
             {
               "en": "The rain has stopped.",
               "ta": "Mazhai ninnuduchu."
+            },
+            {
+              "en": "We had reached by evening.",
+              "ta": "நாங்க evening-க்குள்ள reach பண்ணிட்டோம்."
+            },
+            {
+              "en": "I have eaten. We have seen it.",
+              "ta": "Paaru, easy dhaan 😎 I/We/You/They → HAVE + V3: 'I have eaten' = naan saapttutten. HAD na past-la ennavo munnadiye mudinjidhu: 'I had eaten before you came'. Have/had-a subject vechu theerumaanam pannidu."
+            },
+            {
+              "en": "He has gone. She has cooked.",
+              "ta": "He/She/It → HAS + V3: 'She has cooked' = aval samayal pannitta. HAD ellarukkum common: 'She had left before we came'. Have vs has vs had — 3 words, avlodhaan Week 2 mudivu!"
+            }
+          ]
+        },
+        {
+          "id": "w2d12-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w2d12",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "She had left early.",
+              "ta": "He/She/It → HAS + V3: 'She has cooked' = aval samayal pannitta. HAD ellarukkum common: 'She had left before we came'. Have vs has vs had — 3 words, avlodhaan Week 2 mudivu!"
+            },
+            {
+              "en": "I shouldn't be late.",
+              "ta": "Naan late aagakoodaadhu."
+            },
+            {
+              "en": "They play football daily.",
+              "ta": "Avanga thinamum football vilayaaduvaanga."
             }
           ]
         },

@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/week.dart';
 import '../../../data/repositories/content_repository.dart';
 import '../../../data/services/progress_service.dart';
+import '../../../data/services/word_notification_service.dart';
 import '../../../data/services/word_pack_service.dart';
 import '../../../data/week_catalog.dart';
+import '../../dictionary/dictionary_screen.dart';
 import '../../dictionary/whats_new_dialog.dart';
+import '../../help/tour_screen.dart';
 import '../../../shared/widgets/ad_widgets.dart';
 import '../../profile/presentation/profile_screen.dart';
 import '../../roadmap/presentation/roadmap_screen.dart';
@@ -53,11 +57,14 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
     _day = widget.dayNumber;
     _weekNo = widget.weekNumber;
     _loadContent();
+    WordNotificationService.instance.pendingWord.addListener(_onPendingWord);
     // Word-pack update: show What's New once per bundled version,
     // right when the app opens.
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final pack = WordPackService.instance;
       if (!pack.isLoaded) await pack.load();
+      // Quarterly word-pack bunch? Check the repo in the background.
+      await pack.checkForRemoteUpdate();
       if (!mounted || !pack.shouldShowWhatsNew) return;
       final updated = await showWhatsNewDialog(context);
       if (!mounted) return;
@@ -69,11 +76,34 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
           ),
         );
       }
+      // Cold-launched by a notification tap?
+      _onPendingWord();
+      if (!mounted) return;
+      // First launch ever: auto-play the tour once.
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted || (prefs.getBool('tour_seen_v1') ?? false)) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const TourScreen()),
+      );
+      await prefs.setBool('tour_seen_v1', true);
     });
+  }
+
+  void _onPendingWord() {
+    final word = WordNotificationService.instance.pendingWord.value;
+    if (word == null || word.isEmpty || !mounted) return;
+    WordNotificationService.instance.pendingWord.value = null;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DictionaryScreen(initialWord: word),
+      ),
+    );
   }
 
   @override
   void dispose() {
+    WordNotificationService.instance.pendingWord
+        .removeListener(_onPendingWord);
     _scrollController.dispose();
     _controller?.dispose();
     super.dispose();

@@ -78,7 +78,7 @@
         {
           "id": "w4d19-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w4d19",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -94,6 +94,41 @@
             {
               "en": "He eats rice daily.",
               "ta": "Avan thinamum saatham saapiduvaan."
+            },
+            {
+              "en": "We made a plan.",
+              "ta": "நாங்க ஒரு plan போட்டோம்."
+            },
+            {
+              "en": "I eat rice. We make tea.",
+              "ta": "Paaru, easy dhaan 😎 Pattern simple: I eat rice (S+V+O). MAKE present-na 'make', past-na 'made': 'They made a cake yesterday'. Silla vaarthai 'made of wood' = marathaal seiyappattadhu. Pattern purinjidha, sentence easy!"
+            },
+            {
+              "en": "They made a cake yesterday. I made a mistake.",
+              "ta": "Paaru, easy dhaan 😎 Pattern simple: I eat rice (S+V+O). MAKE present-na 'make', past-na 'made': 'They made a cake yesterday'. Silla vaarthai 'made of wood' = marathaal seiyappattadhu. Pattern purinjidha, sentence easy!"
+            }
+          ]
+        },
+        {
+          "id": "w4d19-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w4d19",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "He makes tea. She made a dress.",
+              "ta": "He/She/It vandha MAKES (+s): 'She makes delicious food'. WAS MADE OF = material solla: 'It was made of wood/leather/steel'. Pattern + material — rendu topic-um inga."
+            },
+            {
+              "en": "Would you help me, please?",
+              "ta": "Nee enakku help panna mudiyumaa, please?"
+            },
+            {
+              "en": "I would like some coffee.",
+              "ta": "Enakku konjam coffee venum."
             }
           ]
         },
@@ -893,7 +928,7 @@
         {
           "id": "w4d20-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w4d20",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -909,6 +944,41 @@
             {
               "en": "We wouldn't have left early.",
               "ta": "Naanga seekiram poyirukka maattom."
+            },
+            {
+              "en": "If she had time, she would come.",
+              "ta": "அவளுக்கு time இருந்தா, அவள் வருவா."
+            },
+            {
+              "en": "Would you help me? I would like some coffee.",
+              "ta": "Paaru, easy dhaan 😎 WOULD na polite request: 'Would you help me, please?' WOULD LIKE na 'venum': 'I would like some coffee'. Will-vida soft-a, respect-a kekka idhu dhaan best. ASK = kelvi/kekka, WOULD oda azhaga varum."
+            },
+            {
+              "en": "She would call you. He wouldn't hurt anyone.",
+              "ta": "He/She/It vandhaalum WOULD dhaan. 'If I had money, I would buy...' = irundha vaanguven. 'I would have helped' = panniruppen (aana mudiyala). Had + would have — past condition, bayapadadha, pattern dhaan."
+            }
+          ]
+        },
+        {
+          "id": "w4d20-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w4d20",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "If I had money, I would buy a car. I would have helped you.",
+              "ta": "He/She/It vandhaalum WOULD dhaan. 'If I had money, I would buy...' = irundha vaanguven. 'I would have helped' = panniruppen (aana mudiyala). Had + would have — past condition, bayapadadha, pattern dhaan."
+            },
+            {
+              "en": "I eat rice every day.",
+              "ta": "Naan thinamum saatham saapiduven."
+            },
+            {
+              "en": "We make tea in the morning.",
+              "ta": "Naanga kaalaila tea poduvom."
             }
           ]
         },
@@ -1708,7 +1778,7 @@
         {
           "id": "w4d21-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w4d21",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -1724,6 +1794,41 @@
             {
               "en": "Thank you very much indeed.",
               "ta": "Unmaiyave romba nandri."
+            },
+            {
+              "en": "We really appreciate your support.",
+              "ta": "உன் support-அ நாங்க ரொம்ப மதிக்கிறோம்."
+            },
+            {
+              "en": "Thank you so much! Thanks a lot!",
+              "ta": "Paaru, easy dhaan 😎 Alternate ways: 'Thank you so much', 'Thanks a lot', 'Many thanks', 'I really appreciate your help' (romba madhikiren), 'I owe you one' (return help pannuven — friends slang). Mood-ku etha maari choose pannu!"
+            },
+            {
+              "en": "He thanked us warmly. — You're welcome! No problem at all.",
+              "ta": "Avan/aval nandri sonnaa na THANKED: 'She thanked me'. Response: 'You're welcome', 'No problem at all'. Thanks solluradhu yum, kekkuradhu yum rendu side-um practice pannidu."
+            }
+          ]
+        },
+        {
+          "id": "w4d21-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w4d21",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "Would you help me, please?",
+              "ta": "Nee enakku help panna mudiyumaa, please?"
+            },
+            {
+              "en": "I would like some coffee.",
+              "ta": "Enakku konjam coffee venum."
+            },
+            {
+              "en": "We would like to go home.",
+              "ta": "Naanga veetukku poga virumburrom."
             }
           ]
         },
@@ -2539,7 +2644,7 @@
         {
           "id": "w4d22-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w4d22",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -2555,6 +2660,41 @@
             {
               "en": "They had been playing for hours.",
               "ta": "Avanga pala mani neramaa vilayaadittu irundhaanga."
+            },
+            {
+              "en": "She had been working there for years.",
+              "ta": "அவள் பல வருஷமா அங்க வேலை செஞ்சிட்டு இருந்தா."
+            },
+            {
+              "en": "We have been learning for two years.",
+              "ta": "Paaru, easy dhaan 😎 I/We/You/They → HAVE BEEN + ing: 'I have been waiting since five' = five-la irundhu wait panren. SINCE = start point (since five/2020/morning), FOR = duration (for two years/an hour). Had been indha past story fullume nadandha: 'I had been waiting...'"
+            },
+            {
+              "en": "Thank you so much for your help.",
+              "ta": "Un udhavikku romba nandri."
+            }
+          ]
+        },
+        {
+          "id": "w4d22-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w4d22",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "Thanks a lot for the gift.",
+              "ta": "Gift-ku romba nandri."
+            },
+            {
+              "en": "I really appreciate your help.",
+              "ta": "Un udhaviyai naan romba madhikiren."
+            },
+            {
+              "en": "Thanks for everything you did for me.",
+              "ta": "Nee enakku seija ellathukkum nandri."
             }
           ]
         },
@@ -3378,7 +3518,7 @@
         {
           "id": "w4d23-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w4d23",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -3394,6 +3534,41 @@
             {
               "en": "He will come tomorrow.",
               "ta": "Avan naalaikku varuvaan."
+            },
+            {
+              "en": "I am studying now.",
+              "ta": "நான் இப்ப படிச்சிட்டு இருக்கேன்."
+            },
+            {
+              "en": "I used to play daily. We used to live in Chennai.",
+              "ta": "Paaru, easy dhaan 😎 USED TO = munnadi vazhakkam, ippo illa: 'I used to play cricket' = munnadi vilayaaduven, ippo illa. UNLESS = '…illana': 'Unless you hurry, you will miss the bus' = avasarapadalana bus miss. If + not ku short form dhaan unless!"
+            },
+            {
+              "en": "He used to play football. She used to live in Madurai.",
+              "ta": "He/She/It vandhaalum USED TO dhaan — 'She used to live...' Practice mix: am studying (now), has finished (perfect), played (yesterday), will come (tomorrow). Clue words dhaan teacher!"
+            }
+          ]
+        },
+        {
+          "id": "w4d23-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w4d23",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "Unless it rains, we will play.",
+              "ta": "He/She/It vandhaalum USED TO dhaan — 'She used to live...' Practice mix: am studying (now), has finished (perfect), played (yesterday), will come (tomorrow). Clue words dhaan teacher!"
+            },
+            {
+              "en": "I have been waiting since five.",
+              "ta": "Naan five-la irundhu wait pannittu irukken."
+            },
+            {
+              "en": "We have been learning English for two years.",
+              "ta": "Naanga rendu varushamaa English kathukkittu irukkom."
             }
           ]
         },
@@ -4201,7 +4376,7 @@
         {
           "id": "w4d24-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w4d24",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -4217,6 +4392,41 @@
             {
               "en": "I had been working since 2019.",
               "ta": "Naan 2019-la irundhu velai seijittu irundhen."
+            },
+            {
+              "en": "He used to be very poor.",
+              "ta": "அவன் முன்னாடி ரொம்ப ஏழையா இருந்தான்."
+            },
+            {
+              "en": "I would like some tea. We have been waiting since morning.",
+              "ta": "Paaru, easy dhaan 😎 Finale mix I side: would like (polite venum), have been (since morning wait panren), was made of (steel-aala), unless (illana), really appreciate (romba madhikiren). Clue words ellame nee paathadhu dhaan — easy revise!"
+            },
+            {
+              "en": "She used to dance well. She has been reading for hours.",
+              "ta": "He/She side: used to dance (munnadi), has been reading (hours-a), had been working (2019-la irundhu), would have helped (panniruppaanga). 24 days mudinjadhu — Week 5 advance slang next, ads/purchase oda unlock aagum. Nee legend da! 🏆"
+            }
+          ]
+        },
+        {
+          "id": "w4d24-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — revision (9)",
+          "locked": true,
+          "rewardKey": "bonus:w4d24",
+          "testSet": 1,
+          "body": "Rapid revision bonus — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "I used to play cricket daily.",
+              "ta": "Naan munnaadi thinamum cricket vilayaaduven."
+            },
+            {
+              "en": "We used to live in Chennai.",
+              "ta": "Naanga munnaadi Chennai-la vazhndhom."
+            },
+            {
+              "en": "You used to be shy.",
+              "ta": "Nee munnaadi vetkapaduva."
             }
           ]
         },

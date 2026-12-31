@@ -52,6 +52,7 @@ class _WordPackSection extends StatelessWidget {
           icon: Icons.system_update_rounded,
           onPressed: () async {
             if (!pack.isLoaded) await pack.load();
+            await pack.checkForRemoteUpdate();
             if (!context.mounted) return;
             if (!pack.hasPendingUpdate) {
               ScaffoldMessenger.of(context).showSnackBar(

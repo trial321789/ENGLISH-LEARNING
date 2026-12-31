@@ -78,7 +78,7 @@
         {
           "id": "w1d1-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w1d1",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -94,6 +94,41 @@
             {
               "en": "We have to save money every month.",
               "ta": "Naanga ovvoru maasamum money save pannanum pa."
+            },
+            {
+              "en": "She has to wake up early.",
+              "ta": "அவள் சீக்கிரம் எழணும்."
+            },
+            {
+              "en": "We have to study.",
+              "ta": "நாங்க படிக்கணும்."
+            },
+            {
+              "en": "He has to work.",
+              "ta": "அவன் வேலைக்கு போகணும்."
+            }
+          ]
+        },
+        {
+          "id": "w1d1-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — part 2 (9)",
+          "locked": true,
+          "rewardKey": "bonus:w1d1",
+          "testSet": 1,
+          "body": "More locked bonus examples — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "You have to practice daily.",
+              "ta": "நீ தினமும் practice பண்ணணும்."
+            },
+            {
+              "en": "They have to wait.",
+              "ta": "அவங்க காத்திருக்கணும்."
+            },
+            {
+              "en": "I have to eat now.",
+              "ta": "நான் இப்ப சாப்பிடணும்."
             }
           ]
         },
@@ -901,7 +936,7 @@
         {
           "id": "w1d2-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w1d2",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -917,6 +952,41 @@
             {
               "en": "He should call his mother.",
               "ta": "Avan amma-ku call pannanum."
+            },
+            {
+              "en": "I could catch the bus yesterday.",
+              "ta": "நேற்று என்னால bus பிடிக்க முடிஞ்சது."
+            },
+            {
+              "en": "We shouldn't give up.",
+              "ta": "நாங்க give up பண்ணக்கூடாது."
+            },
+            {
+              "en": "He should study more.",
+              "ta": "அவன் இன்னும் படிக்கணும்."
+            }
+          ]
+        },
+        {
+          "id": "w1d2-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — part 2 (9)",
+          "locked": true,
+          "rewardKey": "bonus:w1d2",
+          "testSet": 1,
+          "body": "More locked bonus examples — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "She couldn't hear you.",
+              "ta": "அவளால உன்னை கேட்க முடியல."
+            },
+            {
+              "en": "You could help me, please.",
+              "ta": "நீ எனக்கு help பண்ண முடியுமா, please."
+            },
+            {
+              "en": "We can't go there now.",
+              "ta": "நாங்க இப்ப அங்க போக முடியாது."
             }
           ]
         },
@@ -1712,7 +1782,7 @@
         {
           "id": "w1d3-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w1d3",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -1728,6 +1798,41 @@
             {
               "en": "We are ready.",
               "ta": "Naanga ready."
+            },
+            {
+              "en": "We are ready now.",
+              "ta": "நாங்க இப்ப ready."
+            },
+            {
+              "en": "He is late today.",
+              "ta": "அவன் இன்னைக்கு late."
+            },
+            {
+              "en": "I am from Tamil Nadu.",
+              "ta": "நான் Tamil Nadu-la irundhu varen."
+            }
+          ]
+        },
+        {
+          "id": "w1d3-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — part 2 (9)",
+          "locked": true,
+          "rewardKey": "bonus:w1d3",
+          "testSet": 1,
+          "body": "More locked bonus examples — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "I am happy today.",
+              "ta": "நான் இன்னைக்கு happy-aa இருக்கேன்."
+            },
+            {
+              "en": "I am Madhan. I am a student.",
+              "ta": "Paaru, easy dhaan 😎 I kooda AM dhaan varum ('I am…'). We, You, They kooda ARE. Self intro start: 'I am ___' — un peru, un ooru, un vela. Easy-la?"
+            },
+            {
+              "en": "We are friends. You are my friend. They are in class.",
+              "ta": "Paaru, easy dhaan 😎 I kooda AM dhaan varum ('I am…'). We, You, They kooda ARE. Self intro start: 'I am ___' — un peru, un ooru, un vela. Easy-la?"
             }
           ]
         },
@@ -2521,7 +2626,7 @@
         {
           "id": "w1d4-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w1d4",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -2537,6 +2642,41 @@
             {
               "en": "They watch matches together.",
               "ta": "Avanga serndhu match paappaanga."
+            },
+            {
+              "en": "It rains a lot here.",
+              "ta": "இங்க நிறைய mazhai peyum."
+            },
+            {
+              "en": "She goes to school daily.",
+              "ta": "அவள் தினமும் school-க்கு போவா."
+            },
+            {
+              "en": "He studies at night.",
+              "ta": "அவன் night-la படிப்பான்."
+            }
+          ]
+        },
+        {
+          "id": "w1d4-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — part 2 (9)",
+          "locked": true,
+          "rewardKey": "bonus:w1d4",
+          "testSet": 1,
+          "body": "More locked bonus examples — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "They play chess on Sundays.",
+              "ta": "அவங்க Sunday chess விளையாடுவாங்க."
+            },
+            {
+              "en": "I watch movies on Sundays.",
+              "ta": "நான் Sunday movie பார்ப்பேன்."
+            },
+            {
+              "en": "I play football daily.",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They kooda verb apdiye varum — play, study, work. 's' serkaadha, adhu tappu. Daily routine-ku idhu dhaan tense."
             }
           ]
         },
@@ -3336,7 +3476,7 @@
         {
           "id": "w1d5-bonus",
           "type": "bonus",
-          "title": "Bonus free examples",
+          "title": "Bonus examples (6)",
           "locked": true,
           "rewardKey": "bonus:w1d5",
           "body": "Watch a short ad to unlock 3 extra real-life examples.",
@@ -3352,6 +3492,41 @@
             {
               "en": "She may come tomorrow.",
               "ta": "Aval naalaikku varalaam."
+            },
+            {
+              "en": "We may leave now.",
+              "ta": "நாங்க இப்ப கிளம்பலாம்."
+            },
+            {
+              "en": "She may speak English.",
+              "ta": "அவளால English pesalama irukkum."
+            },
+            {
+              "en": "I might be late.",
+              "ta": "நான் late ஆகலாம்."
+            }
+          ]
+        },
+        {
+          "id": "w1d5-bonus2",
+          "type": "bonus",
+          "title": "Bonus examples — part 2 (9)",
+          "locked": true,
+          "rewardKey": "bonus:w1d5",
+          "testSet": 1,
+          "body": "More locked bonus examples — same ad unlocks both parts.",
+          "examples": [
+            {
+              "en": "They may come tomorrow.",
+              "ta": "அவங்க நாளைக்கு வரலாம்."
+            },
+            {
+              "en": "I may go tomorrow. We might win.",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They kooda MAY (nalla chance) / MIGHT (konjam doubt). MAYBE na oru word — 'Maybe it will rain' nu sentence start-la podu, subject kooda poda koodaadhu!"
+            },
+            {
+              "en": "You may come in. They might be late.",
+              "ta": "Paaru, easy dhaan 😎 I, We, You, They kooda MAY (nalla chance) / MIGHT (konjam doubt). MAYBE na oru word — 'Maybe it will rain' nu sentence start-la podu, subject kooda poda koodaadhu!"
             }
           ]
         },

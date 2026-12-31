@@ -13,7 +13,7 @@ void main() {
     expect(week.week, 2);
     expect(week.days.map((d) => d.day), [7, 8, 9, 10, 11, 12]);
     for (final day in week.days) {
-      expect(day.reels.length, 39, reason: 'day ${day.day}');
+      expect(day.reels.length, 40, reason: 'day ${day.day}');
       final free = day.reels.where((r) => r.isQuestion && r.testSet == 1);
       expect(free.length, 10, reason: 'day ${day.day} free set');
       final ids = day.reels.map((r) => r.id).toSet();
@@ -28,7 +28,7 @@ void main() {
     expect(week.week, 3);
     expect(week.days.map((d) => d.day), [13, 14, 15, 16, 17, 18]);
     for (final day in week.days) {
-      expect(day.reels.length, 39, reason: 'day ${day.day}');
+      expect(day.reels.length, 40, reason: 'day ${day.day}');
       final free = day.reels.where((r) => r.isQuestion && r.testSet == 1);
       expect(free.length, 10, reason: 'day ${day.day} free set');
       final ids = day.reels.map((r) => r.id).toSet();
@@ -42,7 +42,7 @@ void main() {
     expect(week.week, 4);
     expect(week.days.map((d) => d.day), [19, 20, 21, 22, 23, 24]);
     for (final day in week.days) {
-      expect(day.reels.length, 39, reason: 'day ${day.day}');
+      expect(day.reels.length, 40, reason: 'day ${day.day}');
       final free = day.reels.where((r) => r.isQuestion && r.testSet == 1);
       expect(free.length, 10, reason: 'day ${day.day} free set');
       final ids = day.reels.map((r) => r.id).toSet();
@@ -56,7 +56,7 @@ void main() {
     expect(week.week, 5);
     expect(week.days.map((d) => d.day), [25, 26, 27, 28, 29, 30]);
     for (final day in week.days) {
-      expect(day.reels.length, 39, reason: 'day ${day.day}');
+      expect(day.reels.length, 40, reason: 'day ${day.day}');
       final free = day.reels.where((r) => r.isQuestion && r.testSet == 1);
       expect(free.length, 10, reason: 'day ${day.day} free set');
       final ids = day.reels.map((r) => r.id).toSet();
@@ -69,7 +69,7 @@ void main() {
     final week = Week.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     expect(week.days.map((d) => d.day), [1, 2, 3, 4, 5]);
     for (final day in week.days) {
-      expect(day.reels.length, 39, reason: 'day ${day.day}');
+      expect(day.reels.length, 40, reason: 'day ${day.day}');
     }
   });
 }
