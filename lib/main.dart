@@ -6,6 +6,7 @@ import 'data/repositories/content_repository.dart';
 import 'data/services/progress_service.dart';
 import 'data/services/settings_service.dart';
 import 'data/services/word_notification_service.dart';
+import 'data/services/word_pack_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +17,7 @@ Future<void> main() async {
   // Word notifications: load settings + (re)schedule. Never block
   // startup on plugin failures.
   try {
+    await WordPackService.instance.load();
     await SettingsService.instance.init();
     await WordNotificationService.instance.init();
     unawaitedSafe(WordNotificationService.instance.reschedule());

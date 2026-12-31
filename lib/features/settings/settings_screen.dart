@@ -3,7 +3,78 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/services/settings_service.dart';
 import '../../data/services/word_notification_service.dart';
+import '../../data/services/word_pack_service.dart';
 import '../../shared/widgets/gradient_button.dart';
+import '../dictionary/whats_new_dialog.dart';
+
+/// 📦 Word-pack section: version, pending quarterly update, in-app update.
+class _WordPackSection extends StatelessWidget {
+  const _WordPackSection({required this.onChanged});
+  final VoidCallback onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final pack = WordPackService.instance;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Word pack 📦',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 4),
+        Text(
+          pack.isLoaded
+              ? 'Installed v${pack.appliedVersion} · Bundled v${pack.bundledVersion} · '
+                  '${pack.entryCount} words (12/day × ${pack.pack?.generatedForDays ?? 365} days)'
+              : 'Word pack not loaded yet.',
+          style: const TextStyle(color: AppColors.textMuted),
+        ),
+        const SizedBox(height: 10),
+        if (pack.hasPendingUpdate)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.accent.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.accent.withValues(alpha: 0.4)),
+            ),
+            child: Text(
+              '✨ Update available: v${pack.bundledVersion} '
+              '(${pack.pendingUpdates.fold<int>(0, (a, u) => a + u.addedEntries)} new words). '
+              'Tap below to see What\'s New and update inside the app.',
+            ),
+          ),
+        const SizedBox(height: 12),
+        GradientButton(
+          label: pack.hasPendingUpdate
+              ? 'See What\'s New & update'
+              : 'Check for updates',
+          icon: Icons.system_update_rounded,
+          onPressed: () async {
+            if (!pack.isLoaded) await pack.load();
+            if (!context.mounted) return;
+            if (!pack.hasPendingUpdate) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                    content: Text(
+                        'You are up to date ✅ (word pack v${pack.appliedVersion})')),
+              );
+              return;
+            }
+            await showWhatsNewDialog(context);
+            onChanged();
+          },
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'New bunches arrive quarterly / half-yearly / yearly. '
+          'On app open, a pending update shows What\'s New automatically.',
+          style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+        ),
+      ],
+    );
+  }
+}
 
 /// ⚙️ Settings — word notifications.
 /// User picks frequency (min gap 1 hour) and a sending window;
@@ -176,6 +247,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
             ),
           ],
+          const SizedBox(height: 28),
+          _WordPackSection(onChanged: () => setState(() {})),
           const SizedBox(height: 28),
           const Text('About notifications',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),

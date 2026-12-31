@@ -4,7 +4,9 @@ import '../../../core/theme/app_colors.dart';
 import '../../../data/models/week.dart';
 import '../../../data/repositories/content_repository.dart';
 import '../../../data/services/progress_service.dart';
+import '../../../data/services/word_pack_service.dart';
 import '../../../data/week_catalog.dart';
+import '../../dictionary/whats_new_dialog.dart';
 import '../../../shared/widgets/ad_widgets.dart';
 import '../../profile/presentation/profile_screen.dart';
 import '../../roadmap/presentation/roadmap_screen.dart';
@@ -51,6 +53,23 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
     _day = widget.dayNumber;
     _weekNo = widget.weekNumber;
     _loadContent();
+    // Word-pack update: show What's New once per bundled version,
+    // right when the app opens.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final pack = WordPackService.instance;
+      if (!pack.isLoaded) await pack.load();
+      if (!mounted || !pack.shouldShowWhatsNew) return;
+      final updated = await showWhatsNewDialog(context);
+      if (!mounted) return;
+      if (updated) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                'Word pack updated to v${pack.appliedVersion} ✅ (${pack.entryCount} words)'),
+          ),
+        );
+      }
+    });
   }
 
   @override

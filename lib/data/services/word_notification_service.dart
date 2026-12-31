@@ -5,7 +5,9 @@ import 'package:timezone/data/latest_all.dart' as tzData;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../dictionary_words.dart';
+import '../models/word_pack.dart';
 import 'settings_service.dart';
+import 'word_pack_service.dart';
 
 /// Schedules dictionary-word notifications (word + Tamil meaning +
 /// synonyms/antonyms + brief) per [SettingsService].
@@ -79,25 +81,56 @@ class WordNotificationService {
     return body;
   }
 
+  String _bodyForEntry(WordPackEntry e) {
+    var body =
+        '${e.tamil} · Syn: ${e.synonym} · Ant: ${e.antonym} · ${e.brief}';
+    if (body.length > 180) body = '${body.substring(0, 177)}…';
+    return body;
+  }
+
   /// Cancels everything and re-schedules from current settings.
+  /// Words are drawn randomly (by usage slot) from the 4,380-entry
+  /// word pack: the k-th slot of a day shows that day's k-th word.
   Future<void> reschedule() async {
     if (!_ready) await init();
     if (!_ready) return;
     try {
+      final packSvc = WordPackService.instance;
+      if (!packSvc.isLoaded) await packSvc.load();
       await _plugin.cancelAll();
       final settings = SettingsService.instance;
       final slots = settings.upcomingSlots(DateTime.now());
+      final byDay = <String, int>{};
       for (var i = 0; i < slots.length; i++) {
-        final word =
-            dictionaryWords[(DateTime.now().day + i) % dictionaryWords.length];
+        final slot = slots[i];
+        final dayKey = '${slot.year}-${slot.month}-${slot.day}';
+        final slotInDay = byDay[dayKey] ?? 0;
+        byDay[dayKey] = slotInDay + 1;
+        final entry = packSvc.isLoaded
+            ? packSvc.entryForSlot(slot, slotInDay)
+            : null;
+        final String title;
+        final String body;
+        final String payload;
+        if (entry != null) {
+          title = '📚 ${entry.word} — word of the day';
+          body = _bodyForEntry(entry);
+          payload = entry.word;
+        } else {
+          final word = dictionaryWords[
+              (DateTime.now().day + i) % dictionaryWords.length];
+          title = '📚 ${word.word} — word of the day';
+          body = _bodyFor(word);
+          payload = word.word;
+        }
         await _plugin.zonedSchedule(
           id: 1000 + i,
-          title: '📚 ${word.word} — word of the day',
-          body: _bodyFor(word),
-          scheduledDate: tz.TZDateTime.from(slots[i], tz.local),
+          title: title,
+          body: body,
+          scheduledDate: tz.TZDateTime.from(slot, tz.local),
           notificationDetails: _details(),
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          payload: word.word,
+          payload: payload,
         );
       }
     } catch (e) {

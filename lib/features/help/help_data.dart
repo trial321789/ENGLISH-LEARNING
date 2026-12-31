@@ -47,8 +47,8 @@ const List<TourStep> tourSteps = [
   TourStep(
     icon: Icons.book_rounded,
     title: 'Dictionary + Guess the word 📖🎲',
-    body: 'Dictionary lists words with Tamil meaning, synonyms, antonyms, a one-line brief and an example — search any word. The Guess card shows a clue; tapping the right word teaches it for good.',
-    tamilHint: 'Guess game: clue பார்த்து சொல்லை கண்டுபிடி!',
+    body: 'Dictionary lists words with Tamil meaning, synonyms, antonyms, a one-line brief and an example — search any word. The Guess card shows a clue; tapping the right word teaches it for good. A hidden 4,380-word pack powers everything: 12 words/day rotate randomly into notifications, Guess and Today\'s 12. New bunches arrive quarterly — Settings shows What\'s New and lets you update inside the app.',
+    tamilHint: 'Guess game: clue பார்த்து சொல்லை கண்டுபிடி! Pack update Settings-ல இருக்கு.',
   ),
   TourStep(
     icon: Icons.notifications_active_rounded,

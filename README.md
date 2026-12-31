@@ -13,7 +13,13 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.7.0 - Week 5 + Dictionary + Notifications + Help tour)
+## Current status (v0.8.0 - 4,380-word pack + in-app updates)
+
+- **Word pack v1.2** (`assets/content/words_pack.json`, bundled inside the app, not shown as a dump): **4,380 entries = 12 words/day × 365 days**, each with word + Tamil + 1 synonym + 1 antonym + brief + example. Built from 333 curated seeds × derived forms (verb/adjective/noun forms + usage phrases).
+- Shown **by usage, randomly**: word notifications (per-slot), Dictionary “Today’s 12”, Guess-the-word, and pack search.
+- **Quarterly/half-yearly/yearly bunches**: newer bundled pack → on app open a “What’s New” dialog appears; user taps **Update now** inside the app (applied version persists). Settings → Word pack shows versions + “Check for updates”. Pack history: v1.0 → v1.1 → v1.2.
+
+## Previous (v0.7.0 - Week 5 + Dictionary + Notifications + Help tour)
 
 - **Week 5 complete**: Days 25–30 (British English/prepositions · practice · advance slang · numbers/days/months · practice · finale) — **full 30-day course authored**
 - **☰ Dictionary 📖**: 70 words (Tamil meaning, synonyms, antonyms, brief, example) + search + 🎲 Guess-the-word game

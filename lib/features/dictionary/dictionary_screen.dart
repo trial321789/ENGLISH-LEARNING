@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../data/dictionary_words.dart';
+import '../../data/models/word_pack.dart';
+import '../../data/services/word_pack_service.dart';
 import '../../shared/widgets/gradient_button.dart';
 
 /// 📖 Word dictionary + 🎲 Guess-the-word game.
@@ -21,11 +23,23 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
   int _guessIndex = 0;
   String? _picked;
 
-  List<String> _optionsFor(DictWord w) {
-    final rnd = Random(w.word.length * 31 + _guessIndex * 7);
-    final others = dictionaryWords.where((d) => d.word != w.word).toList()
-      ..shuffle(rnd);
-    final opts = [w.word, ...others.take(3).map((d) => d.word)];
+  // Guess source: full 4,380-entry word pack when loaded (random by
+  // usage seed), else the curated 70-word dictionary.
+  WordPackEntry? get _packGuess {
+    final svc = WordPackService.instance;
+    if (!svc.isLoaded || svc.entryCount == 0) return null;
+    final seed = _dailyWordIndex * 97 + _guessIndex * 7919;
+    return svc.pack!.entries[seed % svc.entryCount];
+  }
+
+  List<String> _optionsForWord(String answer) {
+    final rnd = Random(answer.length * 31 + _guessIndex * 7);
+    final svc = WordPackService.instance;
+    final pool = svc.isLoaded
+        ? svc.pack!.entries.map((e) => e.word).toList()
+        : dictionaryWords.map((w) => w.word).toList();
+    final others = pool.where((w) => w != answer).toList()..shuffle(rnd);
+    final opts = [answer, ...others.take(3)];
     opts.shuffle(rnd);
     return opts;
   }
@@ -57,7 +71,32 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
         .toList();
   }
 
-  void _openDetail(DictWord w) {
+  void _openDetail(DictWord w) => _showSheet(
+        title: w.word,
+        tamil: w.tamil,
+        synonyms: w.synonyms,
+        antonyms: w.antonyms,
+        brief: w.brief,
+        example: w.example,
+      );
+
+  void _openEntryDetail(WordPackEntry e) => _showSheet(
+        title: e.word,
+        tamil: e.tamil,
+        synonyms: [e.synonym],
+        antonyms: [e.antonym],
+        brief: e.brief,
+        example: e.example,
+      );
+
+  void _showSheet({
+    required String title,
+    required String tamil,
+    required List<String> synonyms,
+    required List<String> antonyms,
+    required String brief,
+    required String example,
+  }) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -70,20 +109,20 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(w.word,
+            Text(title,
                 style: const TextStyle(
                     fontSize: 32, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
-            Text('🇹🇦 ${w.tamil}',
+            Text('🇹🇦 ${tamil}',
                 style: const TextStyle(
                     fontSize: 18, color: AppColors.accent)),
             const SizedBox(height: 16),
-            if (w.synonyms.isNotEmpty) ...[
+            if (synonyms.isNotEmpty) ...[
               const Text('Synonyms (ஒத்த சொற்கள்)',
                   style: TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
               Wrap(spacing: 8, children: [
-                for (final s in w.synonyms)
+                for (final s in synonyms)
                   Chip(
                       label: Text(s),
                       backgroundColor:
@@ -91,12 +130,12 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
               ]),
               const SizedBox(height: 14),
             ],
-            if (w.antonyms.isNotEmpty) ...[
+            if (antonyms.isNotEmpty) ...[
               const Text('Antonyms (எதிர்ச்சொற்கள்)',
                   style: TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
               Wrap(spacing: 8, children: [
-                for (final s in w.antonyms)
+                for (final s in antonyms)
                   Chip(
                       label: Text(s),
                       backgroundColor:
@@ -107,7 +146,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
             const Text('Brief (சுருக்கம்)',
                 style: TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
-            Text(w.brief),
+            Text(brief),
             const SizedBox(height: 14),
             Container(
               width: double.infinity,
@@ -117,7 +156,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.border),
               ),
-              child: Text('“${w.example}”'),
+              child: Text('“${example}”'),
             ),
           ],
         ),
@@ -127,9 +166,20 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final guess = _guessWord;
-    final options = _optionsFor(guess);
+    final packGuess = _packGuess;
+    final fallback = _guessWord;
+    final guessWord = packGuess?.word ?? fallback.word;
+    final guessBrief = packGuess?.brief ?? fallback.brief;
+    final guessTamil = packGuess?.tamil ?? fallback.tamil;
+    final options = _optionsForWord(guessWord);
     final filtered = _filtered;
+    final packSvc = WordPackService.instance;
+    final todaysWords =
+        packSvc.isLoaded ? packSvc.wordsForDay(DateTime.now()) : const [];
+    final packResults =
+        (_query.trim().isNotEmpty && packSvc.isLoaded)
+            ? packSvc.search(_query)
+            : const <WordPackEntry>[];
     return Scaffold(
       backgroundColor: AppColors.bgTop,
       appBar: AppBar(
@@ -155,11 +205,11 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1)),
                 const SizedBox(height: 8),
-                Text('“${guess.brief}”',
+                Text('“$guessBrief”',
                     style: const TextStyle(
                         color: Colors.white, fontSize: 18)),
                 const SizedBox(height: 4),
-                Text('Tamil clue: ${guess.tamil}',
+                Text('Tamil clue: $guessTamil',
                     style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 14),
                 Wrap(
@@ -179,9 +229,9 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                 if (_picked != null) ...[
                   const SizedBox(height: 10),
                   Text(
-                    _picked == guess.word
-                        ? 'Correct da! 🎉 “${guess.word}”'
-                        : 'Illa! Correct answer: “${guess.word}” (${guess.tamil})',
+                    _picked == guessWord
+                        ? 'Correct da! 🎉 “$guessWord”'
+                        : 'Illa! Correct answer: “$guessWord” ($guessTamil)',
                     style: const TextStyle(
                         color: Colors.white, fontWeight: FontWeight.w700),
                   ),
@@ -198,6 +248,27 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
               ],
             ),
           ),
+          if (todaysWords.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            const Text('Today\'s 12 words 📅',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            const Text('From the 4,380 word pack — same 12 in today\'s notifications.',
+                style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+            const SizedBox(height: 8),
+            for (final e in todaysWords)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.today_rounded,
+                    color: AppColors.accent, size: 20),
+                title: Text(e.word,
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text('${e.tamil} · Syn: ${e.synonym} · Ant: ${e.antonym}',
+                    maxLines: 2, overflow: TextOverflow.ellipsis),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _openEntryDetail(e),
+              ),
+          ],
           const SizedBox(height: 20),
           TextField(
             controller: _search,
@@ -231,7 +302,25 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _openDetail(w),
             ),
-          if (filtered.isEmpty)
+          if (packResults.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            const Text('From word pack (4,380) 📦',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            for (final e in packResults)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.inventory_2_outlined,
+                    color: AppColors.violet, size: 20),
+                title: Text(e.word,
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text('${e.tamil} · Syn: ${e.synonym} · Ant: ${e.antonym}',
+                    maxLines: 2, overflow: TextOverflow.ellipsis),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _openEntryDetail(e),
+              ),
+          ],
+          if (filtered.isEmpty && packResults.isEmpty)
             const Padding(
               padding: EdgeInsets.only(top: 24),
               child: Text('No words found — try another search 🔍',
