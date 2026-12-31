@@ -31,12 +31,12 @@ const List<WeekInfo> weekCatalog = [
     DayInfo(12, 'WEEK REWIND · HAVE / HAD + V3'),
   ]),
   WeekInfo(3, 'Week 3 · Calls & Perfect', [
-    DayInfo(13, 'Tele Calling · Should Be'),
-    DayInfo(14, 'WH Types (Continuous)'),
-    DayInfo(15, "Presentation · Weather · Ain't"),
-    DayInfo(16, 'Perfect Tense'),
-    DayInfo(17, 'Tense Practice · Should Have'),
-    DayInfo(18, 'Week Rewind'),
+    DayInfo(13, 'TELE CALLING · SHOULD BE'),
+    DayInfo(14, 'WH (CONTINUOUS) · BECAUSE OF · EVEN'),
+    DayInfo(15, "PRESENTATION · WEATHER · AIN'T"),
+    DayInfo(16, 'PERFECT TENSE'),
+    DayInfo(17, "TENSE PRACTICE · SHOULD HAVE"),
+    DayInfo(18, 'WEEK REWIND · TENSE ID'),
   ]),
   WeekInfo(4, 'Week 4 · Patterns & Perfect Continuous', [
     DayInfo(19, 'Sentence Pattern · Made'),

@@ -13,7 +13,13 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.4.0 - Week 2 complete)
+## Current status (v0.5.0 - Week 3 complete)
+
+- **Week 3 complete**: Days 13–18 at full depth (39 cards/day)
+  - D13 Tele calling + Should be/Shouldn't be · D14 WH continuous + Because of/Even · D15 Presentation/Weather/Ain't · D16 Perfect tense · D17 Tense practice + Should have · D18 Week rewind (tense ID)
+- Week 4 remains a title space in the ham menu (locked).
+
+## Previous (v0.4.0 - Week 2 complete)
 
 - **Week 2 complete**: Days 7–12 at full depth (39 cards/day)
   - D7 When/Still/Till/Until · D8 WH questions + Can be/Can't be · D9 Have/Don't have/As · D10 Continuous tense · D11 Tense practice + Shouldn't · D12 Week rewind (Have/Had + V3)
