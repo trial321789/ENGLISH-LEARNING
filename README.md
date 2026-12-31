@@ -13,7 +13,13 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.5.0 - Week 3 complete)
+## Current status (v0.6.0 - Weeks 1–4 complete 🏆)
+
+- **Week 4 complete**: Days 19–24 at full depth (39 cards/day)
+  - D19 Sentence pattern + Made · D20 Ask/Would/Had+Would-have · D21 Thank-you 1000 ways · D22 Perfect continuous · D23 Used to/Unless practice · D24 Week rewind finale
+- **Full 4-week course authored** (Days 1–24): every day = I-group concept → He/She/It concept → examples → bonus 🔒 → 3×10Q sets (5 types ×2) → result; ads held as placeholders.
+
+## Previous (v0.5.0 - Week 3 complete)
 
 - **Week 3 complete**: Days 13–18 at full depth (39 cards/day)
   - D13 Tele calling + Should be/Shouldn't be · D14 WH continuous + Because of/Even · D15 Presentation/Weather/Ain't · D16 Perfect tense · D17 Tense practice + Should have · D18 Week rewind (tense ID)

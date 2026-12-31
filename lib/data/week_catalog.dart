@@ -39,12 +39,12 @@ const List<WeekInfo> weekCatalog = [
     DayInfo(18, 'WEEK REWIND · TENSE ID'),
   ]),
   WeekInfo(4, 'Week 4 · Patterns & Perfect Continuous', [
-    DayInfo(19, 'Sentence Pattern · Made'),
-    DayInfo(20, 'Ask · Would · Had + Would Have'),
-    DayInfo(21, 'Ways to Say Thank You'),
-    DayInfo(22, 'Perfect Continuous Tense'),
-    DayInfo(23, 'Tense Practice · Used To · Unless'),
-    DayInfo(24, 'Week Rewind'),
+    DayInfo(19, 'SENTENCE PATTERN · MADE'),
+    DayInfo(20, 'ASK · WOULD · HAD + WOULD HAVE'),
+    DayInfo(21, 'THANK YOU · 1000 WAYS'),
+    DayInfo(22, 'PERFECT CONTINUOUS TENSE'),
+    DayInfo(23, 'PRACTICE · USED TO · UNLESS'),
+    DayInfo(24, 'WEEK REWIND · FINALE'),
   ]),
 ];
 
