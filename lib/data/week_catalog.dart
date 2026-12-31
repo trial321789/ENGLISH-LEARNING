@@ -46,6 +46,14 @@ const List<WeekInfo> weekCatalog = [
     DayInfo(23, 'PRACTICE · USED TO · UNLESS'),
     DayInfo(24, 'WEEK REWIND · FINALE'),
   ]),
+  WeekInfo(5, 'Week 5 · British, Slang & Basics', [
+    DayInfo(25, 'BRITISH ENGLISH · PREPOSITIONS'),
+    DayInfo(26, 'PRACTICE · WEEKS 1–4'),
+    DayInfo(27, 'ADVANCE SLANG'),
+    DayInfo(28, 'NUMBERS · DAYS · MONTHS'),
+    DayInfo(29, 'PRACTICE · WEEKS 1–5'),
+    DayInfo(30, 'PRACTICE · COURSE FINALE 🏆'),
+  ]),
 ];
 
 WeekInfo? weekInfoOf(int week) {

@@ -4,6 +4,9 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../data/services/progress_service.dart';
 import '../../../../data/week_catalog.dart';
 import '../../../../shared/widgets/ad_widgets.dart';
+import '../../../dictionary/dictionary_screen.dart';
+import '../../../help/help_screen.dart';
+import '../../../settings/settings_screen.dart';
 
 /// ☰ hamburger drill-down: Week → Days.
 /// Weeks 2–4 start locked; unlock one-by-one by completing the
@@ -29,6 +32,13 @@ class HamMenu extends StatefulWidget {
 
 class _HamMenuState extends State<HamMenu> {
   ProgressService get _ps => widget.progressService;
+
+  void _open(Widget screen) {
+    Navigator.of(context).pop(); // close drawer
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => screen),
+    );
+  }
 
   Future<void> _unlockWeekByAd(int week) async {
     final ok = await showRewardedAd(context,
@@ -134,6 +144,33 @@ class _HamMenuState extends State<HamMenu> {
               ),
             ),
             for (final w in weekCatalog) _weekTile(w),
+            const Divider(color: AppColors.border, height: 32),
+            ListTile(
+              leading: const Icon(Icons.book_rounded, color: AppColors.accent),
+              title: const Text('Dictionary 📖'),
+              subtitle: const Text('Words + Guess-the-word game',
+                  style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _open(const DictionaryScreen()),
+            ),
+            ListTile(
+              leading: const Icon(Icons.help_outline_rounded,
+                  color: AppColors.accent),
+              title: const Text('Help ❓'),
+              subtitle: const Text('Play tour — app explain pannum',
+                  style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+              trailing: const Icon(Icons.play_circle_outline),
+              onTap: () => _open(const HelpScreen()),
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings_rounded,
+                  color: AppColors.accent),
+              title: const Text('Settings ⚙️'),
+              subtitle: const Text('Word notifications (1/hr – daily)',
+                  style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _open(const SettingsScreen()),
+            ),
             const Padding(
               padding: EdgeInsets.all(20),
               child: Text(

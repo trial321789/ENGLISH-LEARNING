@@ -1,0 +1,194 @@
+import 'package:flutter/material.dart';
+
+import '../../core/theme/app_colors.dart';
+import '../../data/services/settings_service.dart';
+import '../../data/services/word_notification_service.dart';
+import '../../shared/widgets/gradient_button.dart';
+
+/// ⚙️ Settings — word notifications.
+/// User picks frequency (min gap 1 hour) and a sending window;
+/// default 7 AM–7 PM hourly = max 12 words/day. Each notification
+/// carries: word + Tamil meaning + synonyms/antonyms + brief.
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  final SettingsService _settings = SettingsService.instance;
+
+  Future<void> _saveAndReschedule() async {
+    await _settings.save();
+    await WordNotificationService.instance.reschedule();
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _pickHour({required bool isStart}) async {
+    final current = isStart ? _settings.startHour : _settings.endHour;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: current, minute: 0),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      if (isStart) {
+        _settings.startHour = picked.hour;
+        if (_settings.endHour <= _settings.startHour) {
+          _settings.endHour = (_settings.startHour + 1) % 24;
+        }
+      } else {
+        _settings.endHour = picked.hour;
+        if (_settings.endHour <= _settings.startHour) {
+          _settings.startHour = (_settings.endHour - 1 + 24) % 24;
+        }
+      }
+    });
+    await _saveAndReschedule();
+  }
+
+  String _fmt(int h) {
+    final suffix = h >= 12 ? 'PM' : 'AM';
+    final hh = h == 0 ? 12 : (h > 12 ? h - 12 : h);
+    return '$hh $suffix';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = _settings;
+    return Scaffold(
+      backgroundColor: AppColors.bgTop,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: const Text('Settings ⚙️'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          const Text('Word notifications 🔔',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          const Text(
+            'Dictionary words — with Tamil meaning, synonyms, antonyms & a short brief — delivered as notifications.',
+            style: TextStyle(color: AppColors.textMuted),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Send me words'),
+            subtitle: Text(s.enabled ? s.summary : 'Off'),
+            activeThumbColor: AppColors.accent,
+            value: s.enabled,
+            onChanged: (v) async {
+              setState(() => s.enabled = v);
+              if (v) {
+                await WordNotificationService.instance.requestPermission();
+              }
+              await _saveAndReschedule();
+            },
+          ),
+          if (s.enabled) ...[
+            const SizedBox(height: 8),
+            const Text('How often? (minimum gap: 1 hour)',
+                style: TextStyle(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final opt in const [
+                  (4, 'Every 4 hours'),
+                  (2, 'Every 2 hours'),
+                  (1, 'Every hour'),
+                  (24, 'Once a day'),
+                ])
+                  ChoiceChip(
+                    label: Text(opt.$2),
+                    selected: s.intervalHours == opt.$1,
+                    onSelected: (_) async {
+                      setState(() => s.intervalHours = opt.$1);
+                      await _saveAndReschedule();
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            if (s.intervalHours >= 24)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.schedule),
+                title: const Text('Send daily at'),
+                trailing: Text(_fmt(s.startHour),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                onTap: () => _pickHour(isStart: true),
+              )
+            else ...[
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.wb_sunny_outlined),
+                title: const Text('Sending window starts'),
+                trailing: Text(_fmt(s.startHour),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                onTap: () => _pickHour(isStart: true),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.nightlight_outlined),
+                title: const Text('Sending window ends'),
+                trailing: Text(_fmt(s.endHour),
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                onTap: () => _pickHour(isStart: false),
+              ),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Text(
+                  'Example: ${s.intervalHours == 1 ? 'hourly' : 'every ${s.intervalHours}h'} between '
+                  '${_fmt(s.startHour)}–${_fmt(s.endHour)} = up to ${s.maxPerDay} words/day '
+                  '(default 7 AM–7 PM hourly = max 12/day).',
+                ),
+              ),
+            ],
+            const SizedBox(height: 16),
+            const Text('Next words coming up',
+                style: TextStyle(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            ...s.upcomingSlots(DateTime.now()).take(5).map(
+                  (t) => Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      '• ${t.day}/${t.month} · ${_fmt(t.hour)}',
+                      style: const TextStyle(color: AppColors.textMuted),
+                    ),
+                  ),
+                ),
+            const SizedBox(height: 16),
+            GradientButton(
+              label: 'Send test notification',
+              icon: Icons.notifications_active_outlined,
+              onPressed: () async {
+                await WordNotificationService.instance.requestPermission();
+                await WordNotificationService.instance.showTest();
+              },
+            ),
+          ],
+          const SizedBox(height: 28),
+          const Text('About notifications',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          const Text(
+            'Each notification contains one dictionary word: English word, Tamil meaning, '
+            'synonyms (ஒத்த சொற்கள்), antonyms (எதிர்ச்சொற்கள்) and a one-line brief.\n\n'
+            'Minimum gap is 1 hour — you can never get more than 12 words a day '
+            '(7 AM–7 PM hourly). Change frequency or window anytime; settings apply immediately.',
+            style: TextStyle(color: AppColors.textMuted),
+          ),
+        ],
+      ),
+    );
+  }
+}

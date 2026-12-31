@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'app.dart';
 import 'data/repositories/content_repository.dart';
 import 'data/services/progress_service.dart';
+import 'data/services/settings_service.dart';
+import 'data/services/word_notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -10,10 +13,27 @@ Future<void> main() async {
   final progressService = ProgressService();
   await progressService.init();
 
+  // Word notifications: load settings + (re)schedule. Never block
+  // startup on plugin failures.
+  try {
+    await SettingsService.instance.init();
+    await WordNotificationService.instance.init();
+    unawaitedSafe(WordNotificationService.instance.reschedule());
+  } catch (e) {
+    if (kDebugMode) debugPrint('Notification setup skipped: $e');
+  }
+
   runApp(
     EnglishReelsApp(
       contentRepository: ContentRepository(),
       progressService: progressService,
     ),
   );
+}
+
+/// Fire-and-forget without importing dart:async unawaited in main.
+void unawaitedSafe(Future<void> future) {
+  future.then((_) {}, onError: (Object e) {
+    if (kDebugMode) debugPrint('reschedule failed: $e');
+  });
 }

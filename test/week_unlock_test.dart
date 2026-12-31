@@ -5,12 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('catalog: week1 has 5 days, weeks 2-4 present and locked at start', () {
     expect(weekInfoOf(1)!.days.length, 5);
-    expect(weekCatalog.map((w) => w.week), [1, 2, 3, 4]);
+    expect(weekCatalog.map((w) => w.week), [1, 2, 3, 4, 5]);
     final ps = ProgressService();
     expect(ps.isWeekUnlocked(1), isTrue);
     expect(ps.isWeekUnlocked(2), isFalse);
     expect(ps.isWeekUnlocked(3), isFalse);
     expect(ps.isWeekUnlocked(4), isFalse);
+    expect(ps.isWeekUnlocked(5), isFalse);
   });
 
   test('day unlocks sequentially after passing previous day >70', () async {

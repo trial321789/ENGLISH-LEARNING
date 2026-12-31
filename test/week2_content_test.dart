@@ -50,6 +50,20 @@ void main() {
     }
   });
 
+  test('week5.json: 6 days, each 39 cards with 10 free-set questions', () async {
+    final raw = await rootBundle.loadString('assets/content/week5.json');
+    final week = Week.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    expect(week.week, 5);
+    expect(week.days.map((d) => d.day), [25, 26, 27, 28, 29, 30]);
+    for (final day in week.days) {
+      expect(day.reels.length, 39, reason: 'day ${day.day}');
+      final free = day.reels.where((r) => r.isQuestion && r.testSet == 1);
+      expect(free.length, 10, reason: 'day ${day.day} free set');
+      final ids = day.reels.map((r) => r.id).toSet();
+      expect(ids.length, day.reels.length, reason: 'day ${day.day} unique ids');
+    }
+  });
+
   test('week1.json: 5 complete days', () async {
     final raw = await rootBundle.loadString('assets/content/week1.json');
     final week = Week.fromJson(jsonDecode(raw) as Map<String, dynamic>);

@@ -13,7 +13,15 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.6.0 - Weeks 1–4 complete 🏆)
+## Current status (v0.7.0 - Week 5 + Dictionary + Notifications + Help tour)
+
+- **Week 5 complete**: Days 25–30 (British English/prepositions · practice · advance slang · numbers/days/months · practice · finale) — **full 30-day course authored**
+- **☰ Dictionary 📖**: 70 words (Tamil meaning, synonyms, antonyms, brief, example) + search + 🎲 Guess-the-word game
+- **☰ Help ❓** (above Settings): topic help + ▶ **Play tour** guided 8-step app tour
+- **☰ Settings ⚙️**: word notifications — choose frequency (min gap 1 hour: hourly/2h/4h/daily) and 7AM–7PM-style window (hourly = max 12/day); each notification = word + Tamil + syn/ant + brief; test-notification button
+- Ads remain placeholders (bottom banner spot + fake rewarded unlocks)
+
+## Previous (v0.6.0 - Weeks 1–4 complete 🏆)
 
 - **Week 4 complete**: Days 19–24 at full depth (39 cards/day)
   - D19 Sentence pattern + Made · D20 Ask/Would/Had+Would-have · D21 Thank-you 1000 ways · D22 Perfect continuous · D23 Used to/Unless practice · D24 Week rewind finale

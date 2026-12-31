@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../data/services/progress_service.dart';
+import '../../settings/settings_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, required this.progressService});
@@ -14,7 +15,6 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   bool _tamilHints = true;
-  bool _reminders = false;
 
   @override
   Widget build(BuildContext context) {
@@ -83,13 +83,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
             activeThumbColor: AppColors.accent,
             onChanged: (value) => setState(() => _tamilHints = value),
           ),
-          SwitchListTile(
+          ListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Daily reminders'),
-            subtitle: const Text('A gentle nudge to keep your streak'),
-            value: _reminders,
-            activeThumbColor: AppColors.accent,
-            onChanged: (value) => setState(() => _reminders = value),
+            leading: const Icon(Icons.notifications_active_outlined),
+            title: const Text('Word notifications'),
+            subtitle: const Text(
+                'Words with Tamil meaning + synonyms/antonyms — hourly to daily (Settings)'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                  builder: (_) => const SettingsScreen()),
+            ),
           ),
           const SizedBox(height: 16),
           Text('About', style: theme.textTheme.titleMedium),
