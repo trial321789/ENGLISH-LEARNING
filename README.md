@@ -13,7 +13,15 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.2.0 - scroll feed)
+## Current status (v0.3.0 - Week 1 complete + ham menu)
+
+- **Week 1 complete**: Days 1–5 at full depth (39 cards/day — concepts I-group/He-She-It, examples, bonus, 3×10Q sets, result)
+  - D1 HAVE TO/HAS TO · D2 CAN'T/COULD/SHOULD · D3 Self-intro/Be verbs · D4 Simple present · D5 May/Might/Maybe
+- **☰ ham-menu drill-down**: Week ▸ Days expansion per week, with lock/score/pass states
+  - Weeks 2–4 start locked (`week2-4.json` title spaces from WEEK PLAN); unlock one-by-one by completing the previous week, rewarded-ad placeholder, or purchase placeholder
+- Ads held as placeholders only (banner slot + fake rewarded ad) — no AdMob wiring yet
+
+## Previous (v0.2.0 - scroll feed)
 
 - Continuous vertical **scroll** feed (no slides/PageView) with animated fun background
 - Card flow per day: hook → concept I/We/You/They → concept He/She/It → examples (both groups) → bonus examples (ad-locked) → **3 test sets × 10 questions**

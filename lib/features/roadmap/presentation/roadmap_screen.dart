@@ -46,6 +46,7 @@ class RoadmapScreen extends StatelessWidget {
                               contentRepository: ContentRepository(),
                               progressService: progressService,
                               dayNumber: day.day,
+                              weekNumber: week.week,
                             ),
                           ),
                         ),

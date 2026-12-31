@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../week_catalog.dart';
+
 /// Persists XP, streak and completed days locally.
 class ProgressService {
   static const String _xpKey = 'xp';
@@ -8,6 +10,7 @@ class ProgressService {
   static const String _completedDaysKey = 'completed_days';
   static const String _dayScoresKey = 'day_scores';
   static const String _unlockedRewardsKey = 'unlocked_rewards';
+  static const String _premiumKey = 'premium';
 
   /// A day unlocks the next day only when the free test set scores
   /// strictly above this percentage (70 → need 71%+, i.e. 8/10).
@@ -32,6 +35,40 @@ class ProgressService {
       dayScore(week, day) > passThreshold;
   bool isRewardUnlocked(String key) => _unlockedRewards.contains(key);
 
+  bool _premium = false;
+
+  /// Purchase unlock (placeholder until Play Billing is wired).
+  bool get premium => _premium;
+
+  Future<void> setPremium(bool value) async {
+    _premium = value;
+    await _save();
+  }
+
+  bool isWeekCompleted(int week) {
+    final info = weekInfoOf(week);
+    if (info == null) return false;
+    return info.days.every((d) => passedDay(week, d.day));
+  }
+
+  /// Weeks start locked (2,3,4). Unlock one-by-one by completing the
+  /// previous week, via rewarded-ad placeholder, or via purchase.
+  bool isWeekUnlocked(int week) {
+    if (week <= 1 || _premium) return true;
+    if (isRewardUnlocked('week:$week')) return true;
+    return isWeekCompleted(week - 1);
+  }
+
+  /// Days unlock sequentially: pass previous day (>70%) to open next.
+  bool isDayUnlocked(int week, int day) {
+    if (_premium || !isWeekUnlocked(week)) return _premium;
+    final info = weekInfoOf(week);
+    if (info == null) return false;
+    final idx = info.days.indexWhere((d) => d.day == day);
+    if (idx <= 0) return true;
+    return passedDay(week, info.days[idx - 1].day);
+  }
+
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
     _xp = _prefs?.getInt(_xpKey) ?? 0;
@@ -39,6 +76,7 @@ class ProgressService {
     _completedDays.addAll(_prefs?.getStringList(_completedDaysKey) ?? const []);
     _unlockedRewards
         .addAll(_prefs?.getStringList(_unlockedRewardsKey) ?? const []);
+    _premium = _prefs?.getBool(_premiumKey) ?? false;
     for (final entry
         in _prefs?.getStringList(_dayScoresKey) ?? const <String>[]) {
       final sep = entry.lastIndexOf('=');
@@ -117,5 +155,6 @@ class ProgressService {
     );
     await prefs.setStringList(
         _unlockedRewardsKey, _unlockedRewards.toList());
+    await prefs.setBool(_premiumKey, _premium);
   }
 }

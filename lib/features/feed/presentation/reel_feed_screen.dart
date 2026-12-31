@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../data/models/week.dart';
 import '../../../data/repositories/content_repository.dart';
 import '../../../data/services/progress_service.dart';
+import '../../../data/week_catalog.dart';
 import '../../../shared/widgets/ad_widgets.dart';
 import '../../profile/presentation/profile_screen.dart';
 import '../../roadmap/presentation/roadmap_screen.dart';
@@ -11,6 +12,7 @@ import '../application/feed_controller.dart';
 import 'widgets/action_rail.dart';
 import 'widgets/feed_top_bar.dart';
 import 'widgets/fun_background.dart';
+import 'widgets/ham_menu.dart';
 import 'widgets/reel_page.dart';
 
 /// Home: a continuous vertical SCROLL feed (replaces doom-scroll).
@@ -22,11 +24,13 @@ class ReelFeedScreen extends StatefulWidget {
     required this.contentRepository,
     required this.progressService,
     this.dayNumber = 1,
+    this.weekNumber = 1,
   });
 
   final ContentRepository contentRepository;
   final ProgressService progressService;
   final int dayNumber;
+  final int weekNumber;
 
   @override
   State<ReelFeedScreen> createState() => _ReelFeedScreenState();
@@ -38,11 +42,14 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
   Week? _week;
   bool _tamilHints = true;
   int _day = 1;
+  int _weekNo = 1;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
     _day = widget.dayNumber;
+    _weekNo = widget.weekNumber;
     _loadContent();
   }
 
@@ -54,16 +61,32 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
   }
 
   Future<void> _loadContent() async {
-    final week = await widget.contentRepository.loadWeek(1);
+    await _loadWeekDay(_weekNo, _day);
+  }
+
+  Future<void> _loadWeekDay(int weekNo, int day) async {
+    final week = await widget.contentRepository.loadWeek(weekNo);
     if (!mounted) return;
+    final old = _controller;
     setState(() {
       _week = week;
+      _weekNo = weekNo;
+      _day = day;
       _controller = FeedController(
         week: week,
         progressService: widget.progressService,
-        dayNumber: _day,
+        dayNumber: day,
       );
     });
+    old?.dispose();
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
+  }
+
+  void _openDayFromMenu(int weekNo, int day) {
+    Navigator.of(context).pop(); // close drawer
+    _loadWeekDay(weekNo, day);
   }
 
   double get _cardExtent => MediaQuery.sizeOf(context).height * 0.78 + 16;
@@ -92,19 +115,23 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
   void _openNextDay() {
     final c = _controller;
     if (c == null) return;
-    final next = c.day.day + 1;
-    if (!c.week.days.any((d) => d.day == next)) return;
-    _day = next;
-    _controller?.dispose();
-    _controller = FeedController(
-      week: c.week,
-      progressService: widget.progressService,
-      dayNumber: next,
-    );
-    if (_scrollController.hasClients) {
-      _scrollController.jumpTo(0);
+    final days = c.week.days.map((d) => d.day).toList()..sort();
+    final idx = days.indexOf(c.day.day);
+    if (idx >= 0 && idx < days.length - 1) {
+      _loadWeekDay(c.week.week, days[idx + 1]);
+      return;
     }
-    setState(() {});
+    // Last day of this week → first day of next week (if unlocked by
+    // completion / ad / purchase, enforced again in the ham menu).
+    final nextWeek = c.week.week + 1;
+    final nextInfo = weekInfoOf(nextWeek);
+    if (nextInfo != null &&
+        nextInfo.days.isNotEmpty &&
+        widget.progressService.isWeekUnlocked(nextWeek)) {
+      _loadWeekDay(nextWeek, nextInfo.days.first.day);
+      return;
+    }
+    _openRoadmap();
   }
 
   void _openRoadmap() {
@@ -143,7 +170,14 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
 
     final cardHeight = MediaQuery.sizeOf(context).height * 0.78;
     return Scaffold(
+      key: _scaffoldKey,
       backgroundColor: AppColors.bgTop,
+      drawer: HamMenu(
+        progressService: widget.progressService,
+        currentWeek: _weekNo,
+        currentDay: _day,
+        onOpenDay: _openDayFromMenu,
+      ),
       body: AnimatedBuilder(
         animation: controller,
         builder: (context, _) {
@@ -188,6 +222,7 @@ class _ReelFeedScreenState extends State<ReelFeedScreen> {
                   controller: controller,
                   onRoadmap: _openRoadmap,
                   onProfile: _openProfile,
+                  onMenu: () => _scaffoldKey.currentState?.openDrawer(),
                 ),
               ),
               Positioned(

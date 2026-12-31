@@ -51,7 +51,9 @@ class ResultReel extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          passed
+          passed && !hasNext
+              ? 'Week complete! 🎉 Next week unlocked — open the ☰ menu to drill down.'
+              : passed
               ? 'Score > ${ProgressService.passThreshold}% — Day ${controller.day.day + 1} is now open in the roadmap.'
               : 'Need > ${ProgressService.passThreshold}% in Set 1 to open the next day. Scroll up: unlock Set 2 / Set 3 with an ad and rotate fresh questions, or replay this day.',
           style: theme.textTheme.bodyLarge,

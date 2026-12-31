@@ -9,11 +9,13 @@ class FeedTopBar extends StatelessWidget {
     required this.controller,
     required this.onRoadmap,
     required this.onProfile,
+    this.onMenu,
   });
 
   final FeedController controller;
   final VoidCallback onRoadmap;
   final VoidCallback onProfile;
+  final VoidCallback? onMenu;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,15 @@ class FeedTopBar extends StatelessWidget {
           children: [
             Row(
               children: [
+                if (onMenu != null)
+                  IconButton(
+                    onPressed: onMenu,
+                    tooltip: 'Menu — weeks & days',
+                    icon: const Icon(
+                      Icons.menu_rounded,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
                 _StatChip(
                   icon: '🔥',
                   value: '${controller.progressService.streak}',
