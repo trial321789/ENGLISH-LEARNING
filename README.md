@@ -13,7 +13,14 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.9.0 - remote packs + polish + release prep)
+## Current status (v1.0.0 - review polish bundle)
+
+- 🔴 Fixed: `INTERNET` permission added to release manifest (remote word-pack fetch now works in release/AAB builds, verified in merged manifest)
+- Version bumped to **1.0.0+1**; `pubspec.lock` committed; TTS switched to en-GB
+- Feed widget smoke test added — caught & fixed card overflows (Concept/Hook/Result scroll internally, flexible SwipeHint/labels, compact top bar)
+- Roadmap now mirrors the full catalog (Weeks 1–5); progress **export/import** in Settings; week JSONs minified (~35% smaller); same-day word picks deduped by lemma
+
+## Previous (v0.9.0 - remote packs + polish + release prep)
 
 - **Remote word-pack updates:** app fetches the newest pack JSON from this repo at open / Settings check (cached on device, bundled fallback). Quarterly bunches = push `words_pack.json` only — users update in-app, no new APK. (App/feature updates themselves ship whenever you release.)
 - **Bonus content:** every day now 40 cards — bonus examples grown 3 → **9** (two ad-unlocked cards sharing one reward).

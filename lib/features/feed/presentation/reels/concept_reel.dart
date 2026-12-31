@@ -17,9 +17,12 @@ class ConceptReel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+    // Scrollable Column: fixed Spacer overflowed on short screens.
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
         const SizedBox(height: 12),
         Text('CONCEPT', style: theme.textTheme.labelLarge),
         const SizedBox(height: 10),
@@ -81,9 +84,10 @@ class ConceptReel extends StatelessWidget {
             ),
           ),
         ],
-        const Spacer(),
-        const SwipeHint(),
-      ],
+          const SizedBox(height: 18),
+          const SwipeHint(),
+        ],
+      ),
     );
   }
 }

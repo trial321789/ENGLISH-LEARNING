@@ -7,7 +7,7 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 .metadata
-pubspec.lock
+# pubspec.lock is committed for reproducible builds
 
 # IDE
 .idea/

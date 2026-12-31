@@ -12,10 +12,12 @@ class HookReel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Spacer(),
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 36),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
@@ -38,10 +40,11 @@ class HookReel extends StatelessWidget {
             color: AppColors.textSecondary,
           ),
         ),
-        const SizedBox(height: 28),
-        const SwipeHint(),
-        const Spacer(),
-      ],
+          const SizedBox(height: 28),
+          const SwipeHint(),
+          const SizedBox(height: 24),
+        ],
+      ),
     );
   }
 }

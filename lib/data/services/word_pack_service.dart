@@ -151,6 +151,26 @@ class WordPackService {
     await prefs.setString(_shownKey, _shownVersion);
   }
 
+  /// Rough lemma of a headword for same-day dedupe: strips usage-phrase
+  /// tails and common inflection suffixes (run/runs/ran-forms collapse).
+  static String lemmaOf(String word) {
+    var w = word.trim().toLowerCase();
+    for (final tail in [' every day', ' tomorrow', ' now', ' today']) {
+      if (w.endsWith(tail)) w = w.substring(0, w.length - tail.length);
+    }
+    if (w.startsWith('a ') || w.startsWith('an ') || w.startsWith('the ')) {
+      w = w.substring(w.indexOf(' ') + 1);
+    }
+    for (final suf in ['ingly', 'edly', 'ing', 'edly', 'ies', 'ied', 'est', 'er', 'ly', 'es', 'ed', 's']) {
+      if (w.length > suf.length + 2 && w.endsWith(suf)) {
+        w = w.substring(0, w.length - suf.length);
+        if (suf == 'ies' || suf == 'ied') w = '${w}y';
+        break;
+      }
+    }
+    return w.trim();
+  }
+
   List<WordPackEntry> wordsForDay(DateTime date) {
     final p = pack;
     if (p == null || p.entries.isEmpty) return const [];
@@ -158,7 +178,15 @@ class WordPackService {
     final seed = date.year * 100000 + dayOfYear * 7919 + 4380;
     final rnd = Random(seed);
     final idx = List<int>.generate(p.entries.length, (i) => i)..shuffle(rnd);
-    return idx.take(p.entriesPerDay).map((i) => p.entries[i]).toList();
+    final seenLemmas = <String>{};
+    final out = <WordPackEntry>[];
+    for (final i in idx) {
+      final e = p.entries[i];
+      if (!seenLemmas.add(lemmaOf(e.word))) continue;
+      out.add(e);
+      if (out.length >= p.entriesPerDay) break;
+    }
+    return out;
   }
 
   WordPackEntry? entryForSlot(DateTime date, int slotInDay) {

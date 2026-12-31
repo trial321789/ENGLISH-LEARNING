@@ -1,11 +1,130 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../data/services/settings_service.dart';
 import '../../data/services/word_notification_service.dart';
+import '../../data/services/progress_backup_service.dart';
 import '../../data/services/word_pack_service.dart';
 import '../../shared/widgets/gradient_button.dart';
 import '../dictionary/whats_new_dialog.dart';
+
+/// 💾 Progress backup: export/import all local progress as JSON text.
+class _BackupSection extends StatelessWidget {
+  const _BackupSection({required this.onChanged});
+  final VoidCallback onChanged;
+
+  Future<void> _export(BuildContext context) async {
+    final json = await ProgressBackupService.instance.exportJson();
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: const Text('Your progress backup 💾'),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: SingleChildScrollView(
+            child: SelectableText(json,
+                style: const TextStyle(fontSize: 12)),
+          ),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Close')),
+          FilledButton(
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: json));
+              if (ctx.mounted) Navigator.of(ctx).pop();
+            },
+            child: const Text('Copy backup'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _import(BuildContext context) async {
+    final controller = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: const Text('Import progress 💾'),
+        content: TextField(
+          controller: controller,
+          maxLines: 8,
+          decoration: const InputDecoration(
+            hintText: 'Paste your backup JSON here…',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Import'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !context.mounted) return;
+    try {
+      await ProgressBackupService.instance.importJson(controller.text);
+      onChanged();
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text('Progress imported ✅ — restart app to refresh XP/streak screens')),
+      );
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Import failed: $e')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('Progress backup 💾',
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 4),
+        const Text(
+          'No account needed. Export your XP, streak, scores and settings as text — '
+          'save it somewhere safe, import on your new phone.',
+          style: TextStyle(color: AppColors.textMuted),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: GradientButton(
+                label: 'Export',
+                icon: Icons.upload_rounded,
+                onPressed: () => _export(context),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: GradientButton(
+                label: 'Import',
+                icon: Icons.download_rounded,
+                onPressed: () => _import(context),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
 
 /// 📦 Word-pack section: version, pending quarterly update, in-app update.
 class _WordPackSection extends StatelessWidget {
@@ -250,6 +369,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
           const SizedBox(height: 28),
           _WordPackSection(onChanged: () => setState(() {})),
+          const SizedBox(height: 28),
+          _BackupSection(onChanged: () async {
+            await _settings.init();
+            await _saveAndReschedule();
+          }),
           const SizedBox(height: 28),
           const Text('About notifications',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),

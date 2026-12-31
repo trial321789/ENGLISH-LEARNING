@@ -17,9 +17,13 @@ class SwipeHint extends StatelessWidget {
           size: 20,
         ),
         const SizedBox(width: 6),
-        Text(
-          label,
-          style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: AppColors.textMuted, fontSize: 13),
+          ),
         ),
       ],
     );

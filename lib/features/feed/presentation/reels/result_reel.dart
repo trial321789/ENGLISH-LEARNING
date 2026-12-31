@@ -23,10 +23,12 @@ class ResultReel extends StatelessWidget {
     final passed = controller.passed;
     final score = controller.scorePercent;
     final hasNext = controller.week.days.any((d) => d.day == controller.day.day + 1);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Spacer(),
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 24),
         Text(passed ? 'DAY PASSED 🎉' : 'DAY NOT PASSED YET', style: theme.textTheme.labelLarge),
         const SizedBox(height: 10),
         Text(
@@ -58,7 +60,7 @@ class ResultReel extends StatelessWidget {
               : 'Need > ${ProgressService.passThreshold}% in Set 1 to open the next day. Scroll up: unlock Set 2 / Set 3 with an ad and rotate fresh questions, or replay this day.',
           style: theme.textTheme.bodyLarge,
         ),
-        const Spacer(),
+        const SizedBox(height: 24),
         if (passed && hasNext && onOpenNextDay != null)
           GradientButton(
             label: 'Go to Day ${controller.day.day + 1}',
@@ -72,9 +74,11 @@ class ResultReel extends StatelessWidget {
           onPressed: onOpenRoadmap,
         ),
         const SizedBox(height: 6),
-        const Text('Tip: reel.type==result gate uses Set 1 score only.',
-            style: TextStyle(color: AppColors.textMuted, fontSize: 11)),
-      ],
+          const Text('Tip: reel.type==result gate uses Set 1 score only.',
+              style: TextStyle(color: AppColors.textMuted, fontSize: 11)),
+          const SizedBox(height: 12),
+        ],
+      ),
     );
   }
 }

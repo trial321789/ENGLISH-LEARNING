@@ -36,9 +36,13 @@ class BannerAdPlaceholder extends StatelessWidget {
               Icon(Icons.campaign_outlined,
                   color: AppColors.textMuted, size: 18),
               SizedBox(width: 8),
-              Text(
-                'AD  ·  Your banner ad here',
-                style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+              Flexible(
+                child: Text(
+                  'AD  ·  Your banner ad here',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                ),
               ),
             ],
           ),
