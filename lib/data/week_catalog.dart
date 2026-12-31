@@ -23,12 +23,12 @@ const List<WeekInfo> weekCatalog = [
     DayInfo(5, 'MAY · MIGHT · MAYBE'),
   ]),
   WeekInfo(2, 'Week 2 · Questions & Continuous', [
-    DayInfo(7, 'Tongue Twisters · When'),
-    DayInfo(8, "WH Types (Simple) · Can Be"),
-    DayInfo(9, "Have / Don't Have · As"),
-    DayInfo(10, 'Continuous Tense'),
-    DayInfo(11, "Tense Practice · Shouldn't"),
-    DayInfo(12, 'Week Rewind'),
+    DayInfo(7, 'WHEN · STILL · TILL · UNTIL'),
+    DayInfo(8, "WH QUESTIONS · CAN BE / CAN'T BE"),
+    DayInfo(9, "HAVE · DON'T HAVE · AS"),
+    DayInfo(10, 'CONTINUOUS TENSE'),
+    DayInfo(11, "TENSE PRACTICE · SHOULDN'T"),
+    DayInfo(12, 'WEEK REWIND · HAVE / HAD + V3'),
   ]),
   WeekInfo(3, 'Week 3 · Calls & Perfect', [
     DayInfo(13, 'Tele Calling · Should Be'),

@@ -13,7 +13,13 @@ The whole learning experience is one vertical, snap-scrolling feed:
 - Hints, Tamil translation toggle and actions live on the right rail, like a social feed.
 - A day is a deck of reels. A week is a collection of decks.
 
-## Current status (v0.3.0 - Week 1 complete + ham menu)
+## Current status (v0.4.0 - Week 2 complete)
+
+- **Week 2 complete**: Days 7–12 at full depth (39 cards/day)
+  - D7 When/Still/Till/Until · D8 WH questions + Can be/Can't be · D9 Have/Don't have/As · D10 Continuous tense · D11 Tense practice + Shouldn't · D12 Week rewind (Have/Had + V3)
+- Weeks 3–4 remain title spaces in the ham menu (locked).
+
+## Previous (v0.3.0 - Week 1 complete + ham menu)
 
 - **Week 1 complete**: Days 1–5 at full depth (39 cards/day — concepts I-group/He-She-It, examples, bonus, 3×10Q sets, result)
   - D1 HAVE TO/HAS TO · D2 CAN'T/COULD/SHOULD · D3 Self-intro/Be verbs · D4 Simple present · D5 May/Might/Maybe

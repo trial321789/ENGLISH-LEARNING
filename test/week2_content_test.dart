@@ -1,0 +1,33 @@
+import 'dart:convert';
+
+import 'package:english_reels/data/models/week.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('week2.json: 6 days, each 39 cards with 10 free-set questions', () async {
+    final raw = await rootBundle.loadString('assets/content/week2.json');
+    final week = Week.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    expect(week.week, 2);
+    expect(week.days.map((d) => d.day), [7, 8, 9, 10, 11, 12]);
+    for (final day in week.days) {
+      expect(day.reels.length, 39, reason: 'day ${day.day}');
+      final free = day.reels.where((r) => r.isQuestion && r.testSet == 1);
+      expect(free.length, 10, reason: 'day ${day.day} free set');
+      final ids = day.reels.map((r) => r.id).toSet();
+      expect(ids.length, day.reels.length, reason: 'day ${day.day} unique ids');
+      expect(day.reels.where((r) => r.id.endsWith('result')).length, 1);
+    }
+  });
+
+  test('week1.json: 5 complete days', () async {
+    final raw = await rootBundle.loadString('assets/content/week1.json');
+    final week = Week.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    expect(week.days.map((d) => d.day), [1, 2, 3, 4, 5]);
+    for (final day in week.days) {
+      expect(day.reels.length, 39, reason: 'day ${day.day}');
+    }
+  });
+}
